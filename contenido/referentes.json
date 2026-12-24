@@ -50,5 +50,17 @@
         "url": "https://www.youtube.com/@s4vitar"
       }
     ]
+  },
+  {
+    "nombre": "ssandoica",
+    "descripcion": "Laboratorio virtual de sonido para aprender practicando desde el propio navegador.",
+    "ingles": "A virtual sound lab for hands-on learning, right in your browser.",
+    "italiano": "Laboratorio virtuale del suono per imparare facendo pratica, direttamente dal browser.",
+    "enlaces": [
+      {
+        "texto": "SoundLab",
+        "url": "https://ssandoica.github.io/soundlab/"
+      }
+    ]
   }
 ]
