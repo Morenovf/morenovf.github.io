@@ -1,0 +1,32 @@
+# Al guardar algo en el editor, rehace las páginas y las publica.
+name: Actualizar la web
+on:
+  push:
+    branches: [main]
+    paths: ['contenido/**', 'fotos/**', 'herramientas/**', 'index.html', '.github/workflows/web.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: web
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install --quiet pillow
+      - run: python3 herramientas/fotos.py
+      - run: python3 herramientas/version.py idiomas
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Actualizar páginas'
+          git pull --rebase -q
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1,0 +1,148 @@
+# Configuración del editor (app.pagescms.org)
+media:
+  - name: fotos
+    label: Fotos
+    input: fotos
+    output: /fotos
+    categories: [image]
+    extensions: [jpg, jpeg, png]
+    rename: safe
+    maxsize: 8MB
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: 'Añadir {filename}'
+      update: 'Cambiar {filename}'
+      delete: 'Borrar {filename}'
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: contenido/blog
+    filename: '{primary}.json'
+    format: json
+    subfolders: false
+    view:
+      fields: [titulo, fecha, publicada]
+      primary: titulo
+      sort: [fecha, titulo]
+      default: { sort: fecha, order: desc }
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: fecha, label: Fecha, type: date, required: true }
+      - { name: publicada, label: Publicada, type: boolean, default: true, description: Desactívalo para dejarla en borrador }
+      - { name: foto, label: Foto principal, type: image, options: { media: fotos } }
+      - { name: resumen, label: Resumen, type: text, description: Dos o tres frases. Salen en la portada y al compartir }
+      - { name: texto, label: Texto, type: rich-text, options: { media: fotos }, description: 'El texto que escribas justo debajo de una foto, sin dejar línea en blanco, será su pie' }
+      - name: ingles
+        label: Inglés
+        type: object
+        collapsible: true
+        description: Si lo dejas vacío se muestra en español
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: resumen, label: Resumen, type: text }
+          - { name: texto, label: Texto, type: rich-text, options: { media: fotos } }
+      - name: italiano
+        label: Italiano
+        type: object
+        collapsible: true
+        description: Si lo dejas vacío se muestra en español
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: resumen, label: Resumen, type: text }
+          - { name: texto, label: Texto, type: rich-text, options: { media: fotos } }
+
+  - name: trabajos
+    label: Trabajos
+    type: collection
+    path: contenido/trabajos
+    filename: '{primary}.json'
+    format: json
+    subfolders: false
+    view:
+      fields: [titulo, fecha, publicado]
+      primary: titulo
+      sort: [fecha, titulo]
+      default: { sort: fecha, order: desc }
+    fields:
+      - { name: titulo, label: Título, type: string, required: true, description: 'Por ejemplo: Sonido directo en un concierto' }
+      - { name: fecha, label: Fecha, type: date, required: true, description: Solo sirve para ordenar }
+      - { name: publicado, label: Publicado, type: boolean, default: true, description: Desactívalo para dejarlo en borrador }
+      - { name: foto, label: Foto, type: image, options: { media: fotos } }
+      - { name: papel, label: Tu papel, type: string, description: 'Por ejemplo: Microfonía y mezcla de monitores' }
+      - { name: descripcion, label: Qué hiciste, type: text, description: 'Dos o tres frases: qué era, qué resolviste y cómo salió' }
+      - { name: equipo, label: Equipo que usaste, type: string }
+      - { name: enlace, label: Enlace, type: string, description: Vídeo o web del trabajo. Empieza por https:// }
+      - name: ingles
+        label: Inglés
+        type: object
+        collapsible: true
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: papel, label: Tu papel, type: string }
+          - { name: descripcion, label: Qué hiciste, type: text }
+      - name: italiano
+        label: Italiano
+        type: object
+        collapsible: true
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: papel, label: Tu papel, type: string }
+          - { name: descripcion, label: Qué hiciste, type: text }
+
+  - name: portada
+    label: Textos de la portada
+    type: file
+    path: contenido/portada.json
+    format: json
+    fields:
+      - { name: lema, label: Frase bajo tu nombre, type: string, required: true }
+      - { name: presentacion, label: Presentación, type: text, required: true }
+      - name: ingles
+        label: Inglés
+        type: object
+        fields:
+          - { name: lema, label: Frase bajo tu nombre, type: string }
+          - { name: presentacion, label: Presentación, type: text }
+      - name: italiano
+        label: Italiano
+        type: object
+        fields:
+          - { name: lema, label: Frase bajo tu nombre, type: string }
+          - { name: presentacion, label: Presentación, type: text }
+
+  - name: certificaciones
+    label: Certificaciones
+    type: file
+    path: contenido/certificaciones.json
+    format: json
+    list: { collapsible: { collapsed: true, summary: '{fields.nombre}' } }
+    fields:
+      - { name: nombre, label: Nombre, type: string, required: true }
+      - { name: detalle, label: Detalle y año, type: string }
+      - { name: ingles, label: Detalle en inglés, type: string }
+      - { name: italiano, label: Detalle en italiano, type: string }
+
+  - name: referentes
+    label: Gente que sigo
+    type: file
+    path: contenido/referentes.json
+    format: json
+    list: { collapsible: { collapsed: true, summary: '{fields.nombre}' } }
+    fields:
+      - { name: nombre, label: Nombre, type: string, required: true }
+      - { name: descripcion, label: Descripción, type: string }
+      - { name: ingles, label: Descripción en inglés, type: string }
+      - { name: italiano, label: Descripción en italiano, type: string }
+      - name: enlaces
+        label: Enlaces
+        type: object
+        list: true
+        fields:
+          - { name: texto, label: Texto, type: string }
+          - { name: url, label: Dirección, type: string, description: Empieza por https:// }

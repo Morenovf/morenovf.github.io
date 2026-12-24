@@ -7,9 +7,9 @@
   python3 herramientas/version.py restaurar N
       Vuelve a poner la versión N en portada (como una versión nueva, sin borrar nada).
   python3 herramientas/version.py idiomas
-      Regenera /en/, /it/, /blog/ y /versiones/ tras editar index.html o blog.json a mano.
+      Regenera /en/, /it/, /blog/ y /versiones/ tras editar index.html o contenido/ a mano.
 """
-import datetime, html, json, math, pathlib, re, shutil, sys
+import datetime, html, json, math, pathlib, re, shutil, struct, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
 DB, HOME = R / "versiones.json", R / "index.html"
@@ -45,7 +45,7 @@ nav{display:flex;border:1px solid #2b2b3a;border-radius:12px;padding:4px}nav a{w
 h1{font-weight:200;font-size:clamp(42px,9vw,84px);line-height:1.02;letter-spacing:-.04em;margin:52px 0 14px;text-wrap:balance}
 time{display:block;color:#b9b5c6;font-size:17px}svg{display:block;width:100%;height:72px;margin:38px 0 34px}
 h2{font-weight:400;font-size:27px;line-height:1.25;letter-spacing:-.015em;margin:44px 0 10px}p{margin:0 0 20px;max-width:64ch}ul{margin:0 0 20px;padding-left:22px}li{margin:8px 0}li::marker{color:#ff8a66}b{font-weight:500}
-figure{margin:34px 0}figure img{display:block;width:100%;height:auto;border-radius:12px;background:#12121b}figure img[height="738"]{max-width:360px}figcaption{font-size:15px;line-height:1.5;color:#b9b5c6;margin-top:10px}
+figure{margin:34px 0}figure img{display:block;width:100%;height:auto;border-radius:12px;background:#12121b}figure.alta img{max-width:440px}h3{font-weight:400;font-size:21px;margin:32px 0 8px}ol{margin:0 0 20px;padding-left:24px}blockquote{margin:28px 0;padding-left:20px;border-left:2px solid #ff8a66;color:#b9b5c6}pre{overflow-x:auto;padding:16px;border-radius:12px;background:#12121b;font-size:15px}code{font-size:.9em}hr{border:0;border-top:1px solid #2b2b3a;margin:36px 0}figcaption{font-size:15px;line-height:1.5;color:#b9b5c6;margin-top:10px}
 .list{list-style:none;padding:0;margin:44px 0 0}.list li{margin:0;border-top:1px solid #2b2b3a}.list a{display:block;padding:26px 0;color:inherit;text-decoration:none}.list strong{display:block;font-weight:400;font-size:28px;line-height:1.2;margin:4px 0 8px}.list a:hover strong{text-decoration:underline}.list span{color:#b9b5c6}
 :focus-visible{outline:2px solid #7cc8ee;outline-offset:3px}"""
 
@@ -68,38 +68,153 @@ def onda():
     return f'<svg viewBox="0 0 720 72" preserveAspectRatio="none" aria-hidden="true">{out}</svg>'
 
 
-def bloque(t):
-    """Texto sencillo: '## título', listas con '- ', **negrita**, [enlaces](url) y fotos ![alt](/ruta.jpg ANCHOxALTO) con el pie en la línea siguiente."""
-    enl = lambda x: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", re.sub(r"\[([^]]+)\]\(((?:https://|/)[^)\s]*)\)", r'<a href="\2">\1</a>', html.escape(x)))
-    if t.startswith("## "):
-        return f"<h2>{enl(t[3:])}</h2>"
-    if t.startswith("!["):
-        alt, src, w, h, pie = re.match(r"!\[([^]]*)\]\((/\S+) (\d+)x(\d+)\)\n(.*)", t).groups()
-        return f'<figure><img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{enl(pie)}</figcaption></figure>'
-    if t.startswith("- "):
-        return "<ul>" + "".join(f"<li>{enl(x[2:])}</li>" for x in t.split("\n")) + "</ul>"
-    return f"<p>{enl(t)}</p>"
+def enlinea(x):
+    """**negrita**, *cursiva*, `código` y [enlaces](url). Nunca deja pasar HTML."""
+    x = re.sub(r"\\([!-/:-@\[-`{-~])", lambda m: f"&#{ord(m[1])};", x.replace("&nbsp;", " "))
+    x = re.sub(r"&amp;#(\d+);", r"&#\1;", html.escape(x)).replace("&lt;br&gt;", "<br>").replace("&lt;br /&gt;", "<br>")
+    x = re.sub(r"\[([^]]+)\]\(((?:https://|/|mailto:)[^)\s]*)(?: &quot;.*?&quot;)?\)", r'<a href="\2">\1</a>', x)
+    x = re.sub(r"`([^`]+)`", r"<code>\1</code>", x)
+    x = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", x)
+    return re.sub(r"(?<![\w*])[*_](\S(?:.*?\S)?)[*_](?![\w*])", r"<i>\1</i>", re.sub(r"<[^>]*>", lambda m: m[0].replace("_", "&#95;").replace("*", "&#42;"), x))
+
+
+def medidas(src):
+    """Ancho y alto de una foto del repositorio, para que la página no salte al cargar."""
+    try:
+        b = (R / src.lstrip("/")).read_bytes()
+        if b[:4] == b"\x89PNG":
+            return struct.unpack(">II", b[16:24])
+        i = 2
+        while b[:2] == b"\xff\xd8" and i < len(b) - 9:
+            if b[i + 1] in range(0xC0, 0xD0) and b[i + 1] not in (0xC4, 0xC8, 0xCC):
+                h, w = struct.unpack(">HH", b[i + 5:i + 9])
+                return w, h
+            i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+    except (OSError, struct.error, IndexError):
+        pass
+
+
+def foto(src, alt="", pie=""):
+    if not re.fullmatch(r"(?:/|https://)[^\s\"<>]+", src or ""):
+        return ""
+    m = medidas(src)
+    d = f' width="{m[0]}" height="{m[1]}"' if m else ""
+    c = ' class="alta"' if m and m[1] > m[0] else ""
+    return f'<figure{c}><img src="{src}" alt="{html.escape(alt)}"{d} loading="lazy" decoding="async">{f"<figcaption>{enlinea(pie)}</figcaption>" if pie.strip() else ""}</figure>'
+
+
+def bloques(texto):
+    """Markdown sencillo, como el que guarda el editor: títulos, listas, citas, código y fotos.
+    El texto escrito justo debajo de una foto es su pie."""
+    out = []
+    for t in re.split(r"\n\s*\n", (texto or "").replace("\r", "").strip()):
+        t = t.strip()
+        if not t:
+            continue
+        m = re.match(r"!\[([^]]*)\]\(<?([^)\s>]+)>?(?: \"([^\"]*)\")?\)\s*", t)
+        if m:
+            out.append(foto(m[2], m[1], t[m.end():].replace("\n", " ") or m[3] or ""))
+        elif h := re.match(r"(#{1,4}) +(.*)", t):
+            n = min(3, max(2, len(h[1])))
+            out.append(f"<h{n}>{enlinea(h[2])}</h{n}>")
+            if resto := t[h.end():].strip():
+                out.append(bloques(resto))
+        elif re.match(r"(?:[-*+]|\d+[.)]) +", t):
+            tag = "ol" if t[0].isdigit() else "ul"
+            li = [" ".join(x.split()) for x in re.split(r"(?:^|\n) *(?:[-*+]|\d+[.)]) +", t)[1:]]
+            linea = "".join(f"<li>{enlinea(x)}</li>" for x in li)
+            if out and out[-1].startswith(f"<{tag}>"):
+                out[-1] = out[-1][:-5] + linea + f"</{tag}>"  # listas con líneas en blanco entre puntos
+            else:
+                out.append(f"<{tag}>{linea}</{tag}>")
+        elif t.startswith(">"):
+            out.append("<blockquote>" + enlinea(re.sub(r"^> ?", "", t, flags=re.M)) + "</blockquote>")
+        elif t.startswith("```"):
+            out.append("<pre><code>" + html.escape(re.sub(r"^```.*\n|\n?```$", "", t)) + "</code></pre>")
+        elif re.fullmatch(r"[-*_]{3,}", t):
+            out.append("<hr>")
+        else:
+            out.append(f"<p>{enlinea(t)}</p>")
+    return "\n".join(out)
+
+
+CONT = R / "contenido"
+lee = lambda f, vacio: json.loads(f.read_text(encoding="utf-8")) if f.exists() else vacio
+
+
+def idioma(d, campo):
+    """{'es':…, 'en':…, 'it':…} de un campo. Si falta una traducción, vale el español."""
+    es = d.get(campo) or ""
+    return {"es": es, "en": (d.get("ingles") or {}).get(campo) or es, "it": (d.get("italiano") or {}).get(campo) or es}
+
+
+def suelto(d, campo):
+    """Igual, para fichas de una línea donde 'ingles' e 'italiano' son texto."""
+    es = d.get(campo) or ""
+    return {"es": es, "en": d.get("ingles") or es, "it": d.get("italiano") or es}
+
+
+def entradas():
+    hoy = []
+    for f in sorted((CONT / "blog").glob("*.json")):
+        d = lee(f, {})
+        if d.get("publicada") is False or not d.get("titulo"):
+            continue
+        hoy.append({"slug": re.sub(r"[^a-z0-9-]+", "-", f.stem.lower()).strip("-"), "fecha": str(d.get("fecha") or datetime.date.today())[:10], "foto": d.get("foto") or "", "titulo": idioma(d, "titulo"), "resumen": idioma(d, "resumen"), "texto": idioma(d, "texto")})
+    return sorted(hoy, key=lambda p: p["fecha"], reverse=True)
+
+
+def t3(v):
+    limpio = lambda l: html.escape(" ".join(tr(v, l).replace("|", "/").split()))
+    return f'data-t="{limpio("en")}|{limpio("it")}">{limpio("es")}'
+
+
+def portada():
+    """Pasa a la portada lo que se edita en contenido/."""
+    s, e = HOME.read_text(encoding="utf-8"), html.escape
+    def pon(m, x):
+        nonlocal s
+        s = re.sub(f"<!--{m}-->.*?<!--/{m}-->", lambda _: f"<!--{m}-->{x}<!--/{m}-->", s, flags=re.S)
+    d = lee(CONT / "portada.json", {})
+    pon("P", f'<p class="role" {t3(idioma(d, "lema"))}</p>\n<p class="soft" style="margin-top:10px" {t3(idioma(d, "presentacion"))}</p>')
+    pon("C", "".join(f'<li>{e(c["nombre"])}' + (f"<small {t3(suelto(c, 'detalle'))}</small>" if c.get("detalle") else "") + "</li>" for c in lee(CONT / "certificaciones.json", []) if c.get("nombre")))
+    enl = lambda x: "".join(f'<a href="{e(a["url"])}" target="_blank" rel="noopener">{e(a.get("texto") or a["url"])}</a>' for a in x or [] if str(a.get("url") or "").startswith("https://"))
+    pon("R", "".join(f'<li><b>{e(r["nombre"])}</b><span {t3(suelto(r, "descripcion"))}</span><div>{enl(r.get("enlaces"))}</div></li>' for r in lee(CONT / "referentes.json", []) if r.get("nombre")))
+    tr_ = [d for d in (lee(f, {}) for f in (CONT / "trabajos").glob("*.json")) if d.get("titulo") and d.get("publicado") is not False]
+    tr_.sort(key=lambda d: str(d.get("fecha") or ""), reverse=True)
+    fichas = "".join(f'<li>{foto(d.get("foto"), d["titulo"])}<h3 {t3(idioma(d, "titulo"))}</h3>' + (f'<p class="pap" {t3(idioma(d, "papel"))}</p>' if d.get("papel") else "") + (f'<p {t3(idioma(d, "descripcion"))}</p>' if d.get("descripcion") else "") + (f'<p class="eq">{e(d["equipo"])}</p>' if d.get("equipo") else "") + enl([{"url": d.get("enlace"), "texto": "Ver más"}] if d.get("enlace") else []).replace('">Ver más', '" data-t="See more|Vedi di più">Ver más') + "</li>" for d in tr_)
+    pon("T", f"""<style>
+.trab{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 28px;margin-top:44px!important}}.trab figure{{margin:0 0 18px}}.trab img{{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--up)}}
+.trab p{{color:var(--soft);margin-top:8px}}.trab .pap{{color:var(--coral);margin-top:4px}}.trab .eq{{font-size:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}}.trab a{{display:inline-block;margin-top:12px}}
+</style>
+<section id="trabajos" data-n="Trabajos|Work|Lavori">
+<h2 class="split" data-t="Recent work|Lavori recenti">Trabajos recientes</h2>
+<ul class="trab">{fichas}</ul>
+</section>""" if fichas else "")
+    pon("N", '<a href="#trabajos" data-t="Work|Lavori">Trabajos</a>' if fichas else "")
+    HOME.write_text(s, encoding="utf-8")
 
 
 def blog():
     """Crea /blog/ en los tres idiomas y pone las tres últimas entradas en la portada."""
-    f = R / "blog.json"
     s = HOME.read_text(encoding="utf-8")
-    if not f.exists() or "<!--B-->" not in s:
+    if "<!--B-->" not in s:
         return
     e = html.escape
-    posts = sorted(json.loads(f.read_text(encoding="utf-8")), key=lambda p: p["fecha"], reverse=True)
+    posts = entradas()
+    for b in (R / "blog", R / "en" / "blog", R / "it" / "blog"):
+        shutil.rmtree(b, ignore_errors=True)  # así también desaparecen las entradas borradas
     pre = {"es": "", "en": "/en", "it": "/it"}
     for l in LANGS:
         volver, todas, intro, idioma = BLOG[l]
 
-        def pagina(ruta, titulo, desc, cuerpo, atras, foto=""):
+        def pagina(ruta, titulo, desc, cuerpo, atras, portadilla=""):
             nav = "".join(f'<a href="{pre[k]}{ruta}" lang="{k}" data-l="{n}"{" aria-current=page" if k == l else ""}>{k.upper()}</a>' for n, k in enumerate(LANGS))
             alt = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE[:-1]}{pre[k]}{ruta}">\n' for k in LANGS)
             put(R / (pre[l] + ruta).strip("/") / "index.html", f"""<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><title>{e(titulo)} · Morenovf</title>
 <meta name="description" content="{e(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">{foto and f'<meta property="og:image" content="{SITE[:-1]}{foto}">'}
+<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE[:-1]}{portadilla or '/compartir.png'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE[:-1]}{pre[l]}{ruta}">
 {alt}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap">
 <style>{CSS_BLOG}</style></head><body><script src="/fondo.js" data-hueco="720"></script><main>
@@ -107,6 +222,7 @@ def blog():
 {cuerpo}
 </main>
 <script>document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{{try{{localStorage.setItem("fm-l",a.dataset.l)}}catch{{}}}})</script>
+<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
 """)
 
@@ -114,13 +230,13 @@ def blog():
         pagina("/blog/", "Blog", intro, f'<h1>Blog</h1>\n<p>{intro}</p>\n<ul class="list">{filas}</ul>', (pre[l] + "/", volver))
         for p in posts:
             t = tr(p["titulo"], l)
-            pagina(f'/blog/{p["slug"]}/', t, tr(p["resumen"], l), f'<article><h1>{e(t)}</h1>\n<time datetime="{p["fecha"]}">{fecha(p["fecha"], l)}</time>\n{onda()}\n' + "\n".join(bloque(x) for x in tr(p["texto"], l)) + "</article>", (pre[l] + "/blog/", todas), p.get("foto", ""))
-    t3 = lambda v: f'data-t="{e(tr(v, "en"))}|{e(tr(v, "it"))}">{e(tr(v, "es"))}'
+            pagina(f'/blog/{p["slug"]}/', t, tr(p["resumen"], l), f'<article><h1>{e(t)}</h1>\n<time datetime="{p["fecha"]}">{fecha(p["fecha"], l)}</time>\n{onda()}\n' + bloques(tr(p["texto"], l)) + "</article>", (pre[l] + "/blog/", todas), p.get("foto", ""))
     items = "".join(f'<li><a href="/blog/{p["slug"]}/" data-h="/blog/{p["slug"]}/"><small {t3({k: fecha(p["fecha"], k) for k in LANGS})}</small><b {t3(p["titulo"])}</b><span {t3(p["resumen"])}</span></a></li>' for p in posts[:3])
     HOME.write_text(re.sub(r"<!--B-->.*?<!--/B-->", lambda m: f"<!--B-->{items}<!--/B-->", s, flags=re.S), encoding="utf-8")
 
 
 def idiomas():
+    portada()
     blog()
     s = HOME.read_text(encoding="utf-8")
     for l in ("en", "it"):
@@ -200,6 +316,7 @@ nav{{display:flex;border:1px solid #2b2b3a;border-radius:12px;padding:4px}}nav a
 <ol>{rows}</ol>
 </main>
 <script>document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{{try{{localStorage.setItem("fm-l",a.dataset.l)}}catch{{}}}})</script>
+<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
 """)
 
