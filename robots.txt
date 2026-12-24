@@ -7,7 +7,8 @@ Allow: /
 Disallow: /content/
 
 # AI crawlers, from https://github.com/ai-robots-txt/ai.robots.txt (MIT), 2026-12-19.
-# Left out on purpose: facebookexternalhit (WhatsApp previews) and Applebot (Apple search).
+# Left out on purpose: facebookexternalhit (WhatsApp previews) and Applebot (Apple search),
+# and names so short that they would also match LinkedInBot and other friendly crawlers.
 User-agent: AddSearchBot
 User-agent: AgentDataBot
 User-agent: AgentTimes
@@ -152,7 +153,6 @@ User-agent: Mozilla-Tabstack
 User-agent: Muse
 User-agent: MyCentralAIScraperBot
 User-agent: NagetBot
-User-agent: nbot
 User-agent: netEstate Imprint Crawler
 User-agent: newsai
 User-agent: NotebookLM
@@ -193,7 +193,6 @@ User-agent: ShapBot
 User-agent: Sidetrade indexer bot
 User-agent: Sofya-User
 User-agent: SofyaBot
-User-agent: Spider
 User-agent: SunriseTranscriptionReach
 User-agent: TavilyBot
 User-agent: Terra Cotta
