@@ -31,6 +31,7 @@ Measures chosen using ISO/IEC 27001:2022 Annex A as a reference. **This is not a
 - GitHub Pages does not allow custom HTTP headers. The policy travels inside each page, which cannot prevent the site from being framed by another one.
 - The SoundCloud player script cannot be pinned by hash because it changes without notice. It only loads after a visitor interacts with the page.
 - Inline styles are allowed.
+- `robots.txt` asks AI crawlers to stay out, but complying is voluntary. Real blocking needs a proxy in front of the site, and the repository is public anyway.
 - The checks run before the pages are generated, but content saved in the editor is already public in the repository.
 - Workflow logs expire according to GitHub's retention period. The Git history does not.
 

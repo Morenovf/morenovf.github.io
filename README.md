@@ -36,6 +36,7 @@ It takes a couple of minutes. Pages CMS and GitHub Actions also commit to `main`
 | `.pages.yml` | Editor configuration | Code |
 | `.github/` | Automation: publishing, monitoring and code analysis | Code |
 | `en/`, `it/`, `blog/` | Generated pages | GitHub Actions |
+| `robots.txt` | Keeps AI crawlers out, search engines in | Code |
 | `versions.json` | Redesign history | `tools/build.py` |
 
 Spanish is the main language of the site, so the source texts are in Spanish and the translations sit next to them.

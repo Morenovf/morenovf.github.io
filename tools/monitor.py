@@ -32,7 +32,7 @@ def get(url):
 # Availability and integrity: what visitors get must be exactly what is in the repository
 sha = lambda b: hashlib.sha256(b).hexdigest()[:16]
 pages = sorted(f for f in R.rglob("index.html") if not re.match(r"v\d+$", f.parent.name))
-for f in [*pages, R / "background.js", R / ".well-known" / "security.txt"]:
+for f in [*pages, R / "background.js", R / "robots.txt", R / ".well-known" / "security.txt"]:
     path = f.relative_to(R).as_posix().removesuffix("index.html")
     for attempt in range(4):  # a deployment may be in progress, or an old copy cached
         status, body, ms = get(f"https://{HOST}/{path}?monitor={int(time.time())}")
