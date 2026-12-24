@@ -1,0 +1,42 @@
+# Watches the live site. Opens an issue when something fails and closes it when it recovers.
+name: Monitor
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: monitor
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write # opens and closes the alert
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        continue-on-error: true
+        env:
+          REPORT: report.md
+        run: python3 tools/monitor.py
+      - name: Alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ steps.check.outcome }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Website monitor: something needs attention'
+          issue=$(gh issue list --state open --author 'app/github-actions' --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ "$RESULT" = success ]; then
+            [ -z "$issue" ] || gh issue close "$issue" --comment "Recovered. $RUN"
+            exit 0
+          fi
+          [ -f report.md ] || echo 'The monitor itself failed.' > report.md
+          printf '\n%s\n' "$RUN" >> report.md
+          if [ -z "$issue" ]; then gh issue create --title "$title" --body-file report.md --assignee "$GITHUB_REPOSITORY_OWNER"; fi
+          exit 1

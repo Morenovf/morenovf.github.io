@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-nn4XSMadqkoZ7R7+7F7f65+4+IRL+Eac1tRwZiW3GI0=' https://gc.zgo.at https://w.soundcloud.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://morenovf.goatcounter.com https://api.web3forms.com https://wave.sndcdn.com; frame-src https://w.soundcloud.com; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Morenovf</title>
 <meta name="description" content="Morenovf. Sound and technology for live events. Networked audio, systems and cloud.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,8 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://morenovf.github.io/en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070c'/%3E%3Cpath d='M7 13v6M12 8v16M17 11v10M22 6v20M27 13v6' stroke='%23ff8a66' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Outfit;src:url(/fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--bg:#07070c;--up:#12121b;--line:#2b2b3a;--ink:#f4f1f7;--soft:#b9b5c6;--coral:#ff8a66;--pink:#ec7fc0;--lila:#b2a0f0;--sky:#7cc8ee;--cream:#f0dcc0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -361,6 +364,6 @@ let seen=still||location.hash.length>1;try{seen=seen||sessionStorage.getItem('fm
 if(seen)ready.then(start);else{const b=document.body;b.classList.add('loading');$('load').firstChild.innerHTML=Array.from({length:25},(_,i)=>`<i style="--i:${i};--h:${(.25+.75*Math.sin((i+1)/26*Math.PI)).toFixed(2)};--c:${col(1-i/24)}"></i>`).join('');let done=false;const go=()=>{if(done)return;done=true;$('load').classList.add('out');b.classList.remove('loading');$('load').style.display='grid';setTimeout(()=>$('load').remove(),600);ready.then(start)};setTimeout(go,1500);$('load').onclick=go;addEventListener('keydown',go,{once:true})}
 }
 </script>
-<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

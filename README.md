@@ -32,13 +32,23 @@ It takes a couple of minutes. Pages CMS and GitHub Actions also commit to `main`
 |---|---|---|
 | `content/`, `photos/` | Texts and photos | Pages CMS |
 | `index.html`, `background.js`, `surf.mp3` | Design, neural network background and career track | Code |
-| `tools/` | Builds pages, adjusts photos and renders the track | Code |
+| `tools/` | Builds and checks pages, monitors the site, adjusts photos and renders the track | Code |
 | `.pages.yml` | Editor configuration | Code |
-| `.github/workflows/web.yml` | Automation | Code |
+| `.github/` | Automation: publishing, monitoring and code analysis | Code |
 | `en/`, `it/`, `blog/` | Generated pages | GitHub Actions |
 | `versions.json` | Redesign history | `tools/build.py` |
 
 Spanish is the main language of the site, so the source texts are in Spanish and the translations sit next to them.
+
+## Security and monitoring
+
+| Workflow | When | What it does |
+|---|---|---|
+| [Update website](.github/workflows/web.yml) | On every change | Builds, checks for leaked personal data and unsafe code, then publishes |
+| [Monitor](.github/workflows/monitor.yml) | Every six hours | Checks availability, integrity, certificate and suppliers. Opens an issue if something fails |
+| [CodeQL](.github/workflows/codeql.yml) | On code changes and weekly | Static security analysis |
+
+Controls, their ISO/IEC 27001:2022 reference and known limits: [SECURITY.md](SECURITY.md).
 
 ## Working on the code
 
@@ -50,7 +60,7 @@ git pull
 git add -A && git commit -m "What changes" && git push
 ```
 
-To preview it first: `python3 tools/build.py build` and `python3 -m http.server`.
+To preview it first: `python3 tools/build.py build`, `python3 tools/check.py` and `python3 -m http.server`.
 
 Major redesign, which creates a new version and keeps the previous one in `/v1/`, `/v2/`...:
 
@@ -69,3 +79,4 @@ Form: Web3Forms. Visits: GoatCounter. Home page music: SoundCloud.
 - Home page songs: "Robotic" and "Raw Demo proyects", by F4brik!, from [SoundCloud](https://soundcloud.com/fabrik-tm).
 - Career track: original composition made with public domain (CC0) recordings: guitars and bass by [Karoryfer Samples](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars) and drums by [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums).
 - Blog photos: author and licence in each caption.
+- Typeface: [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit), SIL Open Font License, in `fonts/`.

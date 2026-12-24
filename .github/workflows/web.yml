@@ -1,25 +1,32 @@
-# Rebuilds and publishes the pages whenever something is saved in the editor.
+# Rebuilds, checks and publishes the pages whenever something is saved in the editor.
 name: Update website
 on:
   push:
     branches: [main]
-    paths: ['content/**', 'photos/**', 'tools/**', 'background.js', 'versions.json', 'index.html', '.github/workflows/web.yml']
+    paths: ['content/**', 'photos/**', 'fonts/**', 'tools/**', 'background.js', 'versions.json', 'index.html', '.github/workflows/web.yml']
   workflow_dispatch:
-permissions:
-  contents: write
-  pages: write
+permissions: {}
 concurrency:
   group: web
 jobs:
   web:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commits the generated pages
+      pages: write # requests the deployment
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-      - run: pip install --quiet pillow
+          persist-credentials: false
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r tools/requirements.txt'
       - run: python3 tools/photos.py
       - run: python3 tools/build.py build
+      - name: Security and privacy checks
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
+        run: python3 tools/check.py
       - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -27,6 +34,7 @@ jobs:
           git add -A
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Rebuild pages'
+          gh auth setup-git
           git pull --rebase -q
           git push -q
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

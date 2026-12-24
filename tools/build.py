@@ -9,7 +9,7 @@
   python3 tools/build.py restore N
       Brings version N back as the home page (as a new version, nothing is deleted).
 """
-import datetime, html, json, math, pathlib, re, shutil, struct, sys
+import base64, datetime, hashlib, html, json, math, pathlib, re, shutil, struct, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
 DB, HOME = R / "versions.json", R / "index.html"
@@ -20,6 +20,35 @@ DESC = {
     "it": "Morenovf. Suono e tecnologia per eventi dal vivo. Audio in rete, sistemi e cloud.",
 }
 OG = {"en": "Sound and technology for live events", "it": "Suono e tecnologia per eventi dal vivo"}
+
+FONT = '@font-face{font-family:Outfit;src:url(/fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}'
+
+# Everything a page may load or contact. Anything not listed here is blocked by the browser.
+CSP = {
+    "default-src": "'none'",
+    "script-src": "https://gc.zgo.at https://w.soundcloud.com",  # plus own files and the hash of each inline script
+    "style-src": "'self' 'unsafe-inline'",
+    "font-src": "'self'",
+    "img-src": "'self' data: https:",
+    "media-src": "'self'",
+    "connect-src": "'self' https://morenovf.goatcounter.com https://api.web3forms.com https://wave.sndcdn.com",
+    "frame-src": "https://w.soundcloud.com",
+    "form-action": "'self'",
+    "base-uri": "'none'",
+}
+
+
+def secure(page):
+    """Adds the Content Security Policy, allowing only the inline scripts the page has right now."""
+    page = re.sub(r'\n<meta http-equiv="Content-Security-Policy"[^>]*>\n<meta name="referrer"[^>]*>', "", page)
+    hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in re.findall(r"<script>(.*?)</script>", page, re.S)]
+    policy = "; ".join(f"{k} " + ("'self' " + " ".join(dict.fromkeys(hashes)) + " " if k == "script-src" else "") + v for k, v in CSP.items())
+    return page.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy}">\n<meta name="referrer" content="strict-origin-when-cross-origin">', 1)
+
+
+def secure_all():
+    for f in R.rglob("index.html"):
+        f.write_text(secure(f.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 def put(path, text):
@@ -37,7 +66,8 @@ BLOG = {
     "en": ("Back to the website", "All posts", "Notes on sound, networks and events.", "Language"),
     "it": ("Torna al sito", "Tutti gli articoli", "Appunti su suono, reti ed eventi.", "Lingua"),
 }
-BLOG_CSS = """:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+BLOG_CSS = FONT + """
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:#07070c;color:#f4f1f7;font:300 19px/1.65 Outfit,system-ui,sans-serif}
 main{max-width:720px;margin:auto;padding:clamp(28px,6vw,72px) 20px 96px}a{color:#7cc8ee;text-underline-offset:.18em}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:17px}.top>a{color:inherit}
@@ -216,13 +246,13 @@ def blog():
 <meta name="description" content="{e(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE[:-1]}{cover or '/share.png'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE[:-1]}{pre[l]}{route}">
-{alt}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap">
+{alt}<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <style>{BLOG_CSS}</style></head><body><script src="/background.js" data-gap="720"></script><main>
 <div class="top"><a href="{back_link[0]}">{back_link[1]}</a><nav aria-label="{lang_label}">{nav}</nav></div>
 {body}
 </main>
 <script>document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{{try{{localStorage.setItem("fm-l",a.dataset.l)}}catch{{}}}})</script>
-<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body></html>
 """)
 
@@ -293,8 +323,9 @@ def history(db):
         put(folder / "index.html", f"""<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><title>{h1}</title>
 {NOINDEX}<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+{FONT}
 :root{{color-scheme:dark}}*{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:#07070c;color:#f4f1f7;font:300 17px/1.55 Outfit,system-ui,sans-serif}}
 main{{max-width:900px;margin:auto;padding:clamp(32px,7vw,88px) 20px}}
@@ -316,7 +347,7 @@ nav{{display:flex;border:1px solid #2b2b3a;border-radius:12px;padding:4px}}nav a
 <ol>{rows}</ol>
 </main>
 <script>document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{{try{{localStorage.setItem("fm-l",a.dataset.l)}}catch{{}}}})</script>
-<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://morenovf.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body></html>
 """)
 
@@ -334,6 +365,7 @@ def new_version(text, title, changes):
     put(DB, json.dumps(db, ensure_ascii=False, indent=2) + "\n")
     build()
     history(db)
+    secure_all()
     short = title.split('|')[-1 if title.count('|') < 2 else 1].strip()
     print(f'Version {n + 1} ready. To publish it:\n  git add -A && git commit -m "v{n + 1}: {short}" && git push')
 
@@ -346,5 +378,6 @@ elif a[:1] == ["restore"] and len(a) == 2 and (R / f"v{int(a[1])}" / "index.html
 elif a == ["build"]:
     build()
     history(json.loads(DB.read_text(encoding="utf-8")))
+    secure_all()
 else:
     sys.exit(__doc__)
