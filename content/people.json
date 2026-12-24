@@ -1,0 +1,66 @@
+[
+  {
+    "name": "midudev",
+    "description": "Programación y desarrollo web.",
+    "english": "Programming and web development.",
+    "italian": "Programmazione e sviluppo web.",
+    "links": [
+      {
+        "text": "midu.dev",
+        "url": "https://midu.dev"
+      },
+      {
+        "text": "YouTube",
+        "url": "https://www.youtube.com/@midudev"
+      },
+      {
+        "text": "LinkedIn",
+        "url": "https://www.linkedin.com/in/midudev/"
+      }
+    ]
+  },
+  {
+    "name": "MoureDev",
+    "description": "Brais Moure. Programación e IA desde cero.",
+    "english": "Brais Moure. Programming and AI from scratch.",
+    "italian": "Brais Moure. Programmazione e IA da zero.",
+    "links": [
+      {
+        "text": "mouredev.pro",
+        "url": "https://mouredev.pro"
+      },
+      {
+        "text": "YouTube",
+        "url": "https://www.youtube.com/@mouredev"
+      },
+      {
+        "text": "LinkedIn",
+        "url": "https://www.linkedin.com/in/braismoure/"
+      }
+    ]
+  },
+  {
+    "name": "s4vitar",
+    "description": "Ciberseguridad y hacking ético.",
+    "english": "Cybersecurity and ethical hacking.",
+    "italian": "Cybersicurezza e hacking etico.",
+    "links": [
+      {
+        "text": "YouTube",
+        "url": "https://www.youtube.com/@s4vitar"
+      }
+    ]
+  },
+  {
+    "name": "ssandoica",
+    "description": "Laboratorio virtual de sonido para aprender practicando desde el propio navegador.",
+    "english": "A virtual sound lab for hands-on learning, right in your browser.",
+    "italian": "Laboratorio virtuale del suono per imparare facendo pratica, direttamente dal browser.",
+    "links": [
+      {
+        "text": "SoundLab",
+        "url": "https://ssandoica.github.io/soundlab/"
+      }
+    ]
+  }
+]

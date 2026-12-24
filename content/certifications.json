@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Dante Level 1",
+    "detail": "3.ª edición, 2026",
+    "english": "3rd edition, 2026",
+    "italian": "3ª edizione, 2026"
+  },
+  {
+    "name": "Dalet Flex",
+    "detail": "Usuario avanzado y flujos de trabajo, 2024",
+    "english": "Advanced user and workflows, 2024",
+    "italian": "Utente avanzato e flussi di lavoro, 2024"
+  },
+  {
+    "name": "AWS Certified Solutions Architect",
+    "detail": "Associate, 2024",
+    "english": "",
+    "italian": ""
+  },
+  {
+    "name": "Open Telekom Cloud Architect",
+    "detail": "2025",
+    "english": "",
+    "italian": ""
+  },
+  {
+    "name": "Microsoft Azure Data Fundamentals",
+    "detail": "DP-900, 2021",
+    "english": "",
+    "italian": ""
+  },
+  {
+    "name": "HashiCorp Terraform Associate",
+    "detail": "2022",
+    "english": "",
+    "italian": ""
+  },
+  {
+    "name": "Microsoft Azure Administrator",
+    "detail": "AZ-104, 2022",
+    "english": "",
+    "italian": ""
+  },
+  {
+    "name": "Fortinet NSE 1",
+    "detail": "2023",
+    "english": "",
+    "italian": ""
+  },
+  {
+    "name": "AWS Educate, Introduction to Generative AI",
+    "detail": "2025",
+    "english": "",
+    "italian": ""
+  }
+]

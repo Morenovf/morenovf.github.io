@@ -1,9 +1,9 @@
-# Configuración del editor (app.pagescms.org)
+# Editor configuration (app.pagescms.org)
 media:
-  - name: fotos
-    label: Fotos
-    input: fotos
-    output: /fotos
+  - name: photos
+    label: Photos
+    input: photos
+    output: /photos
     categories: [image]
     extensions: [jpg, jpeg, png]
     rename: safe
@@ -14,135 +14,135 @@ settings:
     merge: true
   commit:
     templates:
-      create: 'Añadir {filename}'
-      update: 'Cambiar {filename}'
-      delete: 'Borrar {filename}'
+      create: 'Add {filename}'
+      update: 'Update {filename}'
+      delete: 'Delete {filename}'
 
 content:
   - name: blog
     label: Blog
     type: collection
-    path: contenido/blog
+    path: content/blog
     filename: '{primary}.json'
     format: json
     subfolders: false
     view:
-      fields: [titulo, fecha, publicada]
-      primary: titulo
-      sort: [fecha, titulo]
-      default: { sort: fecha, order: desc }
+      fields: [title, date, published]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
     fields:
-      - { name: titulo, label: Título, type: string, required: true }
-      - { name: fecha, label: Fecha, type: date, required: true }
-      - { name: publicada, label: Publicada, type: boolean, default: true, description: Desactívalo para dejarla en borrador }
-      - { name: foto, label: Foto principal, type: image, options: { media: fotos } }
-      - { name: resumen, label: Resumen, type: text, description: Dos o tres frases. Salen en la portada y al compartir }
-      - { name: texto, label: Texto, type: rich-text, options: { media: fotos }, description: 'El texto que escribas justo debajo de una foto, sin dejar línea en blanco, será su pie' }
-      - name: ingles
-        label: Inglés
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: published, label: Published, type: boolean, default: true, description: Turn it off to keep it as a draft }
+      - { name: photo, label: Main photo, type: image, options: { media: photos } }
+      - { name: summary, label: Summary, type: text, description: Two or three sentences. Shown on the home page and when sharing }
+      - { name: text, label: Text, type: rich-text, options: { media: photos }, description: 'Text written right below a photo, with no blank line in between, becomes its caption' }
+      - name: english
+        label: English
         type: object
         collapsible: true
-        description: Si lo dejas vacío se muestra en español
+        description: If left empty, the Spanish text is shown
         fields:
-          - { name: titulo, label: Título, type: string }
-          - { name: resumen, label: Resumen, type: text }
-          - { name: texto, label: Texto, type: rich-text, options: { media: fotos } }
-      - name: italiano
-        label: Italiano
+          - { name: title, label: Title, type: string }
+          - { name: summary, label: Summary, type: text }
+          - { name: text, label: Text, type: rich-text, options: { media: photos } }
+      - name: italian
+        label: Italian
         type: object
         collapsible: true
-        description: Si lo dejas vacío se muestra en español
+        description: If left empty, the Spanish text is shown
         fields:
-          - { name: titulo, label: Título, type: string }
-          - { name: resumen, label: Resumen, type: text }
-          - { name: texto, label: Texto, type: rich-text, options: { media: fotos } }
+          - { name: title, label: Title, type: string }
+          - { name: summary, label: Summary, type: text }
+          - { name: text, label: Text, type: rich-text, options: { media: photos } }
 
-  - name: trabajos
-    label: Trabajos
+  - name: work
+    label: Work
     type: collection
-    path: contenido/trabajos
+    path: content/work
     filename: '{primary}.json'
     format: json
     subfolders: false
     view:
-      fields: [titulo, fecha, publicado]
-      primary: titulo
-      sort: [fecha, titulo]
-      default: { sort: fecha, order: desc }
+      fields: [title, date, published]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
     fields:
-      - { name: titulo, label: Título, type: string, required: true, description: 'Por ejemplo: Sonido directo en un concierto' }
-      - { name: fecha, label: Fecha, type: date, required: true, description: Solo sirve para ordenar }
-      - { name: publicado, label: Publicado, type: boolean, default: true, description: Desactívalo para dejarlo en borrador }
-      - { name: foto, label: Foto, type: image, options: { media: fotos } }
-      - { name: papel, label: Tu papel, type: string, description: 'Por ejemplo: Microfonía y mezcla de monitores' }
-      - { name: descripcion, label: Qué hiciste, type: text, description: 'Dos o tres frases: qué era, qué resolviste y cómo salió' }
-      - { name: equipo, label: Equipo que usaste, type: string }
-      - { name: enlace, label: Enlace, type: string, description: Vídeo o web del trabajo. Empieza por https:// }
-      - name: ingles
-        label: Inglés
+      - { name: title, label: Title, type: string, required: true, description: 'For example: Live sound at a concert' }
+      - { name: date, label: Date, type: date, required: true, description: Only used for sorting }
+      - { name: published, label: Published, type: boolean, default: true, description: Turn it off to keep it as a draft }
+      - { name: photo, label: Photo, type: image, options: { media: photos } }
+      - { name: role, label: Your role, type: string, description: 'For example: Microphones and monitor mix' }
+      - { name: description, label: What you did, type: text, description: 'Two or three sentences: what it was, what you solved and how it went' }
+      - { name: gear, label: Gear you used, type: string }
+      - { name: link, label: Link, type: string, description: Video or website of the work. Starts with https:// }
+      - name: english
+        label: English
         type: object
         collapsible: true
         fields:
-          - { name: titulo, label: Título, type: string }
-          - { name: papel, label: Tu papel, type: string }
-          - { name: descripcion, label: Qué hiciste, type: text }
-      - name: italiano
-        label: Italiano
+          - { name: title, label: Title, type: string }
+          - { name: role, label: Your role, type: string }
+          - { name: description, label: What you did, type: text }
+      - name: italian
+        label: Italian
         type: object
         collapsible: true
         fields:
-          - { name: titulo, label: Título, type: string }
-          - { name: papel, label: Tu papel, type: string }
-          - { name: descripcion, label: Qué hiciste, type: text }
+          - { name: title, label: Title, type: string }
+          - { name: role, label: Your role, type: string }
+          - { name: description, label: What you did, type: text }
 
-  - name: portada
-    label: Textos de la portada
+  - name: home
+    label: Home page texts
     type: file
-    path: contenido/portada.json
+    path: content/home.json
     format: json
     fields:
-      - { name: lema, label: Frase bajo tu nombre, type: string, required: true }
-      - { name: presentacion, label: Presentación, type: text, required: true }
-      - name: ingles
-        label: Inglés
+      - { name: tagline, label: Line below your name, type: string, required: true }
+      - { name: intro, label: Introduction, type: text, required: true }
+      - name: english
+        label: English
         type: object
         fields:
-          - { name: lema, label: Frase bajo tu nombre, type: string }
-          - { name: presentacion, label: Presentación, type: text }
-      - name: italiano
-        label: Italiano
+          - { name: tagline, label: Line below your name, type: string }
+          - { name: intro, label: Introduction, type: text }
+      - name: italian
+        label: Italian
         type: object
         fields:
-          - { name: lema, label: Frase bajo tu nombre, type: string }
-          - { name: presentacion, label: Presentación, type: text }
+          - { name: tagline, label: Line below your name, type: string }
+          - { name: intro, label: Introduction, type: text }
 
-  - name: certificaciones
-    label: Certificaciones
+  - name: certifications
+    label: Certifications
     type: file
-    path: contenido/certificaciones.json
+    path: content/certifications.json
     format: json
-    list: { collapsible: { collapsed: true, summary: '{fields.nombre}' } }
+    list: { collapsible: { collapsed: true, summary: '{fields.name}' } }
     fields:
-      - { name: nombre, label: Nombre, type: string, required: true }
-      - { name: detalle, label: Detalle y año, type: string }
-      - { name: ingles, label: Detalle en inglés, type: string }
-      - { name: italiano, label: Detalle en italiano, type: string }
+      - { name: name, label: Name, type: string, required: true }
+      - { name: detail, label: Detail and year, type: string }
+      - { name: english, label: Detail in English, type: string }
+      - { name: italian, label: Detail in Italian, type: string }
 
-  - name: referentes
-    label: Gente que sigo
+  - name: people
+    label: People I follow
     type: file
-    path: contenido/referentes.json
+    path: content/people.json
     format: json
-    list: { collapsible: { collapsed: true, summary: '{fields.nombre}' } }
+    list: { collapsible: { collapsed: true, summary: '{fields.name}' } }
     fields:
-      - { name: nombre, label: Nombre, type: string, required: true }
-      - { name: descripcion, label: Descripción, type: string }
-      - { name: ingles, label: Descripción en inglés, type: string }
-      - { name: italiano, label: Descripción en italiano, type: string }
-      - name: enlaces
-        label: Enlaces
+      - { name: name, label: Name, type: string, required: true }
+      - { name: description, label: Description, type: string }
+      - { name: english, label: Description in English, type: string }
+      - { name: italian, label: Description in Italian, type: string }
+      - name: links
+        label: Links
         type: object
         list: true
         fields:
-          - { name: texto, label: Texto, type: string }
-          - { name: url, label: Dirección, type: string, description: Empieza por https:// }
+          - { name: text, label: Text, type: string }
+          - { name: url, label: Address, type: string, description: Starts with https:// }

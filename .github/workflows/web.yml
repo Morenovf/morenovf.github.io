@@ -1,9 +1,9 @@
-# Al guardar algo en el editor, rehace las páginas y las publica.
-name: Actualizar la web
+# Rebuilds and publishes the pages whenever something is saved in the editor.
+name: Update website
 on:
   push:
     branches: [main]
-    paths: ['contenido/**', 'fotos/**', 'herramientas/**', 'index.html', '.github/workflows/web.yml']
+    paths: ['content/**', 'photos/**', 'tools/**', 'background.js', 'versions.json', 'index.html', '.github/workflows/web.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,15 +18,15 @@ jobs:
         with:
           ref: main
       - run: pip install --quiet pillow
-      - run: python3 herramientas/fotos.py
-      - run: python3 herramientas/version.py idiomas
-      - name: Guardar y publicar
+      - run: python3 tools/photos.py
+      - run: python3 tools/build.py build
+      - name: Commit and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -A
           git diff --cached --quiet && exit 0
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Actualizar páginas'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Rebuild pages'
           git pull --rebase -q
           git push -q
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
