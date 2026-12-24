@@ -6,6 +6,6 @@ updates:
     cooldown: { default-days: 7 }
     groups: { actions: { patterns: ['*'] } }
   - package-ecosystem: pip
-    directory: /tools
+    directories: [/tools, /tools/chaos]
     schedule: { interval: monthly }
     cooldown: { default-days: 7 }

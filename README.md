@@ -47,6 +47,7 @@ Spanish is the main language of the site, so the source texts are in Spanish and
 |---|---|---|
 | [Update website](.github/workflows/web.yml) | On every change | Builds, checks for leaked personal data and unsafe code, then publishes |
 | [Monitor](.github/workflows/monitor.yml) | Every six hours | Checks availability, integrity, certificate and suppliers. Opens an issue if something fails |
+| [Chaos monkey](.github/workflows/chaos.yml) | Weekly and on code changes | Attacks and breaks a disposable copy of the site to prove the defences work |
 | [CodeQL](.github/workflows/codeql.yml) | On code changes and weekly | Static security analysis |
 
 Controls, their ISO/IEC 27001:2022 reference and known limits: [SECURITY.md](SECURITY.md).

@@ -1,0 +1,25 @@
+# Attacks and breaks disposable copies of the site, inside this runner, to prove the defences work.
+# It never touches the live site.
+name: Chaos monkey
+on:
+  schedule:
+    - cron: '17 7 * * 3'
+  push:
+    branches: [main]
+    paths: ['tools/**', 'index.html', 'background.js', '.github/workflows/chaos.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: chaos
+jobs:
+  chaos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r tools/chaos/requirements.txt'
+      - run: python3 tools/chaos.py

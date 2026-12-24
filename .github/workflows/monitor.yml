@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
+    inputs:
+      drill:
+        description: Fire drill. Pretends the site is down to test the alert
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: monitor
@@ -22,7 +27,10 @@ jobs:
         continue-on-error: true
         env:
           REPORT: report.md
-        run: python3 tools/monitor.py
+          DRILL: ${{ inputs.drill }}
+        run: |
+          if [ "$DRILL" = true ]; then echo 'This is a fire drill. The site is fine.' > "$REPORT"; exit 1; fi
+          python3 tools/monitor.py
       - name: Alert
         env:
           GH_TOKEN: ${{ github.token }}

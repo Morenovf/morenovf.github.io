@@ -24,7 +24,12 @@ Measures chosen using ISO/IEC 27001:2022 Annex A as a reference. **This is not a
 | 8.15 Logging | Every change is a commit, every build and check is a workflow run | Git history, Actions |
 | 8.16 Monitoring | Every six hours: availability, response time, certificate, suppliers and integrity | `tools/monitor.py` |
 | 8.26, 8.28 Secure code | Content Security Policy with hashed inline scripts, editor HTML always escaped | `tools/build.py` |
+| 8.29 Security testing | A chaos monkey attacks a disposable copy every week: injected code, leaked data, hacked or missing suppliers, defaced pages and broken files | `tools/chaos.py` |
 | 8.32 Change management | Automatic checks before each publication, any version can be restored | `.github/workflows/web.yml` |
+
+## Testing
+
+Tests run only against local copies. Please do not run load, denial of service or intrusive scans against the live site: its servers belong to GitHub, whose rules forbid them.
 
 ## Known limits
 
