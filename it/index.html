@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Morenovf</title>
+<meta name="description" content="Morenovf. Suono e tecnologia per eventi dal vivo. Audio in rete, sistemi e cloud.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07070c">
+<link rel="canonical" href="https://morenovf.github.io/it/">
+<link rel="alternate" hreflang="es" href="https://morenovf.github.io/">
+<link rel="alternate" hreflang="en" href="https://morenovf.github.io/en/">
+<link rel="alternate" hreflang="it" href="https://morenovf.github.io/it/">
+<meta property="og:title" content="Morenovf">
+<meta property="og:description" content="Suono e tecnologia per eventi dal vivo">
+<meta property="og:url" content="https://morenovf.github.io/it/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070c'/%3E%3Cpath d='M7 13v6M12 8v16M17 11v10M22 6v20M27 13v6' stroke='%23ff8a66' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07070c;--up:#12121b;--line:#2b2b3a;--ink:#f4f1f7;--soft:#b9b5c6;--coral:#ff8a66;--pink:#ec7fc0;--lila:#b2a0f0;--sky:#7cc8ee;--cream:#f0dcc0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+section{position:relative;padding:clamp(64px,9vw,128px) max(5vw,18px)}
+main section>*{max-width:1160px;margin-inline:auto}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-weight:300;font-size:clamp(34px,5.6vw,62px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+h3{font-weight:400;font-size:22px;line-height:1.25}
+a{color:inherit}.soft{color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:12px;border:1px solid var(--line);background:var(--up);color:var(--ink);font:400 16px Outfit,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--soft)}.btn.on{background:var(--coral);border-color:var(--coral);color:#1d0a04;font-weight:500}.btn.on:hover{background:#ffa184}
+.mid{text-align:center}.mid .soft{max-width:56ch;margin:16px auto 0}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+.js .w>span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms)}
+.js .in .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<script src="/fondo.js" data-hueco="700"></script>
+<style>
+#load{position:fixed;inset:0;z-index:50;display:none;place-items:center;align-content:center;gap:34px;background:var(--bg);transition:opacity .5s}
+.loading #load{display:grid}.loading{overflow:hidden}
+#load.out{opacity:0;pointer-events:none}
+#load div{display:flex;align-items:center;gap:6px;height:120px}
+#load i{width:6px;height:100%;border-radius:3px;background:var(--c);transform:scaleY(.06);animation:lv 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-137ms)}
+@keyframes lv{to{transform:scaleY(var(--h))}}
+</style>
+<div id="load" aria-hidden="true"><div></div><p>Morenovf</p></div>
+<style>
+header{position:fixed;top:12px;left:max(2vw,12px);right:max(2vw,12px);z-index:10;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
+header>*{pointer-events:auto;min-height:60px;padding:7px;border:1px solid var(--line);border-radius:18px;background:#0d0d15f2;display:flex;align-items:center;gap:6px}
+.me{padding:7px 18px 7px 14px;gap:12px;text-decoration:none;line-height:1.25}
+.me svg{width:30px;height:30px;flex:none}.me b{display:block;font-weight:500;white-space:nowrap}
+.me small{display:block;font-size:14px;color:var(--soft);white-space:nowrap}
+.links a{padding:0 16px;line-height:44px;border-radius:12px;text-decoration:none;color:var(--soft);font-size:16px}.links a:hover,.links [aria-current]{color:var(--ink);background:#20202d}
+.lang{display:flex}.lang button{width:42px;height:44px;border:0;border-radius:11px;background:none;color:var(--soft);font-size:15px}.lang [aria-pressed=true]{background:#272736;color:var(--ink)}
+.tools .btn{min-height:44px;padding:0 18px}
+#burger{display:none;width:44px;height:44px;border:0;border-radius:11px;background:#20202d;font-size:0;place-items:center}
+#burger::before{content:"";width:18px;height:7px;border-block:2px solid var(--ink)}
+#menu{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;justify-content:center;gap:10px;padding:100px 24px 32px;background:var(--bg)}
+#menu a{font-weight:200;font-size:42px;line-height:1.25;text-decoration:none;letter-spacing:-.02em}
+#menu p{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}#menu p a{font:400 16px Outfit,sans-serif;letter-spacing:0}
+.menu #menu{display:flex}.menu{overflow:hidden}
+@media(max-width:900px){.links{display:none}#burger{display:grid}.tools .btn{display:none}}
+@media(max-width:400px){.me svg{display:none}.lang button{width:38px}}
+</style>
+<header>
+<a class="me" href="#inicio"><svg viewBox="0 0 30 30" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 12v6" stroke="#f0dcc0"/><path d="M10 7v16" stroke="#7cc8ee"/><path d="M16 10v10" stroke="#b2a0f0"/><path d="M22 4v22" stroke="#ec7fc0"/><path d="M28 11v8" stroke="#ff8a66"/></svg><span><b>Morenovf</b><small id="where"></small></span></a>
+<nav class="links" aria-label="Secciones"><a href="#trayectoria" data-t="Career|Percorso">Trayectoria</a><a href="#mapa" data-t="Map|Mappa">Mapa</a><a href="#formacion" data-t="Training|Formazione">Formación</a><a href="#blog">Blog</a><a href="#referentes" data-t="People|Persone">Referentes</a></nav>
+<div class="tools"><div class="lang" role="group" aria-label="Idioma"><button id="l0" aria-label="Español">ES</button><button id="l1" aria-label="English">EN</button><button id="l2" aria-label="Italiano">IT</button></div><a class="btn on" href="#contacto" data-t="Get in touch|Contattami">Hablemos</a><button id="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu">Menú</button></div>
+</header>
+<div id="menu"><a href="#trayectoria" data-t="Career|Percorso">Trayectoria</a><a href="#mapa" data-t="Map|Mappa">Mapa</a><a href="#formacion" data-t="Training|Formazione">Formación</a><a href="#blog">Blog</a><a href="#referentes" data-t="People|Persone">Referentes</a><a href="#contacto" data-t="Contact|Contatti">Contacto</a><p><a class="btn" href="https://www.linkedin.com/in/morenovf">LinkedIn</a><a class="btn" href="https://github.com/Morenovf">GitHub</a></p></div>
+<main>
+<style>
+.hero{min-height:100svh;padding-top:88px;padding-bottom:56px;display:flex;flex-direction:column;justify-content:center}
+.disc{--d:max(min(600px,94vw,58svh),min(320px,94vw));display:grid;place-items:center;margin-inline:auto}.disc>*{grid-area:1/1}
+.ring{position:relative;width:var(--d);aspect-ratio:1}.ring *{position:absolute;inset:0;width:100%;height:100%}
+h1{position:relative;font-weight:200;font-size:calc(var(--d)*.145);line-height:1;letter-spacing:-.05em;text-shadow:0 0 40px var(--bg)}
+h1{z-index:1}.tema{position:relative;align-self:center;display:grid;justify-items:center;gap:3px;transform:translateY(calc(var(--d)*.11 + 28px))}
+.barra{display:flex;border:1px solid var(--line);border-radius:22px;background:#0d0d15d9;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:border-color .2s}.barra:hover{border-color:var(--sky)}.barra:has([aria-pressed=true]){border-color:var(--coral)}
+.barra button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:400 16px/1 Outfit,system-ui,sans-serif;cursor:pointer;border-radius:22px}#ant,#sig{width:38px;font-size:24px;font-weight:300;color:var(--soft)}#ant:hover,#sig:hover{color:var(--ink)}
+#son{gap:9px}#son svg{flex:none;width:13px;height:13px;fill:var(--coral)}.vent{width:104px;overflow:hidden}#tira{display:flex;transition:transform .45s cubic-bezier(.2,.8,.2,1)}#tira i{flex:0 0 104px;font-style:normal;line-height:1.3;text-align:center;white-space:nowrap}
+.tema a{font-size:14px;line-height:1.5;color:var(--soft);text-decoration:none}.tema a:hover{text-decoration:underline}
+h1 .w{padding:.05em .05em .14em 0;margin-right:-.05em}
+.role{font-size:clamp(18px,2.2vw,23px);line-height:1.35;margin-top:14px!important}.role b{font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+</style>
+<section class="hero mid" id="inicio" data-n="Sonido y sistemas|Sound and systems|Suono e sistemi">
+<div class="disc"><div class="ring" id="ring" aria-hidden="true"><canvas id="rc"></canvas></div>
+<h1 class="split" aria-label="Morenovf">Morenovf</h1>
+<div class="tema"><div class="barra" id="barra"><button id="ant" type="button">‹</button><button id="son" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="sico" d="M4 2.5v11l9-5.5z"/></svg><span class="vent"><span id="tira"><i>Robotic</i><i>Raw projects</i></span></span></button><button id="sig" type="button">›</button></div><a id="sclink" href="https://soundcloud.com/fabrik-tm/robotic-fabrik" target="_blank" rel="noopener">F4brik! · SoundCloud</a></div></div>
+<p class="role" data-t="Sound and technology for live events|Suono e tecnologia per eventi dal vivo">Sonido y tecnología para eventos en directo</p>
+<p class="soft" style="margin-top:10px" data-t="I have taken banking, insurance, logistics, sports and space systems to the cloud. I bring that same rigour to the sound and technology of an event: everything works when the doors open, and the audience only notices the show.|Ho portato nel cloud sistemi di banca, assicurazioni, logistica, sport e spazio. Porto lo stesso rigore nel suono e nella tecnologia di un evento: tutto funziona quando si aprono le porte e il pubblico nota solo lo spettacolo.">He llevado a la nube sistemas de banca, seguros, logística, deporte y espacio. Ese mismo rigor lo aplico al sonido y la tecnología de un evento: que todo funcione al abrir puertas y el público solo note el espectáculo.</p>
+<div class="acts"><a class="btn on" href="#trayectoria" data-t="Play my career|Ascolta il mio percorso">Escucha mi trayectoria</a><a class="btn" href="#mapa" data-t="Explore the map|Esplora la mappa">Explorar el mapa</a></div>
+</section>
+<style>
+.big{font-weight:200;font-size:clamp(120px,23vw,260px);line-height:.95;letter-spacing:-.06em;margin-top:8px!important}
+.cap{font-size:clamp(21px,3vw,34px);line-height:1.2;letter-spacing:-.015em}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:56px;margin-bottom:16px}
+.daw{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.tr{display:grid;grid-template-columns:190px minmax(0,1fr);border-top:1px solid var(--line)}.tr:first-child{border-top:0}
+.tr>b{padding:14px 16px;font-weight:400;background:var(--up);line-height:1.3}
+.tr small{display:block;color:var(--soft);font-size:14px;font-weight:300}
+.lane{position:relative;height:96px}.lane i{position:absolute;top:0;bottom:0;width:1px;background:#242432}
+.clip{position:absolute;top:8px;bottom:8px;padding:0;border:0;border-radius:8px;background:var(--c);overflow:hidden;transition:filter .2s}
+.clip:hover{filter:brightness(1.18)}.clip.live{filter:brightness(calc(1 + var(--b,0)*.35))}
+.tail{position:absolute;top:8px;bottom:8px;right:0;color:var(--c);opacity:.3;transition:opacity .3s}.tail.live{opacity:calc(.5 + var(--b,0)*.4)}.tail svg{display:block;width:100%;height:100%;fill:currentColor;fill-opacity:1}.clip svg{display:block;width:100%;height:100%}
+.over{position:absolute;top:0;bottom:0;right:0;left:190px;pointer-events:none}
+#head{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);left:0;opacity:0}
+#head::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:var(--ink)}
+@media(max-width:720px){.tr{grid-template-columns:minmax(0,1fr)}.tr>b{padding:8px 12px}.lane{height:62px}.over{left:0}}
+</style>
+<section id="trayectoria" data-n="Trayectoria|Career|Percorso">
+<div class="mid"><h2 class="split" data-t="Career, track by track|Percorso, traccia per traccia">Trayectoria, pista a pista</h2></div>
+<div class="bar"><p class="soft" data-t="Hit play and turn it up. Or open a clip to see the details.|Premi play e alza il volume. O apri una clip per i dettagli.">Dale al play y sube el volumen. O abre un clip para ver los detalles.</p><button class="btn" id="play"></button></div>
+<div class="daw" id="daw"></div>
+</section>
+<style>
+#orb{position:relative;height:min(1060px,88vw);margin-top:36px}
+#orb canvas{position:absolute;inset:0;width:100%;height:100%}
+#hub{position:absolute;left:50%;top:50%;width:300px;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+#hub b{display:block;font-weight:300;font-size:30px;line-height:1.1;margin:4px 0 8px;letter-spacing:-.02em}#hub.on{opacity:1}
+.card{width:148px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--up);overflow:hidden;text-align:left;transition:border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.card canvas{position:static!important;display:block;width:100%;height:78px!important;background:#0a0a11}
+.card span{display:block;padding:9px 12px 11px;font-weight:400;font-size:15px;line-height:1.2}
+#cards{position:absolute;inset:0}#cards li{position:absolute;left:0;top:0;will-change:transform}
+@media(max-width:1099px){#orb{height:auto;padding-top:300px}#orb>canvas{height:300px;bottom:auto}#hub{display:none}#cards{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}#cards li{position:static;transform:none!important}.card{width:100%;height:100%}}
+dialog{width:min(960px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--up);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#050509e6}
+.dl{display:grid;grid-template-columns:1.25fr 1fr;min-height:480px}
+.dl>canvas{width:100%;height:100%;min-height:220px;background:#0a0a11}
+.dt{display:flex;flex-direction:column;padding:28px}
+.dt h3{font-weight:300;font-size:34px;line-height:1.08;letter-spacing:-.025em;margin:6px 52px 14px 0}
+.dt .k{color:var(--c);padding-right:56px}.dt li{padding:8px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}.dt ul{margin-top:16px}
+.dn{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px}.dn p{margin-right:auto;color:var(--soft);font-size:15px}
+.sq{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:20px;line-height:1}.sq:hover{border-color:var(--soft)}
+#dl{align-self:flex-start;margin-top:18px}#dl:not([href]){display:none}
+#shut{position:absolute;top:16px;right:16px}
+@media(max-width:720px){.dl{grid-template-columns:minmax(0,1fr);min-height:0}.dl>canvas{height:200px;min-height:0}.dt{padding:22px}}
+</style>
+<section id="mapa" data-n="Mapa|Map|Mappa">
+<div class="mid"><h2 class="split" data-t="IT and live production on the same signal|IT e audiovisivo sullo stesso segnale">IT y audiovisuales, en la misma señal</h2>
+<p class="soft" data-t="Where I have worked and what I work with. Open any card to see the detail.|Dove ho lavorato e con cosa lavoro. Apri una scheda per vedere i dettagli.">Dónde he trabajado y con qué trabajo. Abre cualquier tarjeta para ver el detalle.</p></div>
+<div id="orb"><canvas id="globe" aria-hidden="true"></canvas><div id="hub" aria-hidden="true"></div><ul id="cards"></ul></div>
+<dialog id="dlg" aria-labelledby="dh"><div class="dl"><canvas id="dc" aria-hidden="true"></canvas><div class="dt"><p class="k" id="dk"></p><h3 id="dh"></h3><p id="dp"></p><ul id="du"></ul><a class="btn" id="dl" target="_blank" rel="noopener"></a><div class="dn"><p id="dnum"></p><button class="sq" id="prev">←</button><button class="sq" id="next">→</button></div></div></div><button class="sq" id="shut">×</button></dialog>
+</section>
+<style>
+.tri{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:48px;margin-top:52px}
+.tri h3{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tri li{padding:13px 0;border-bottom:1px solid #20202c;line-height:1.4}
+.tri small{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+@media(max-width:860px){.tri{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="formacion" data-n="Formación|Training|Formazione">
+<h2 class="split" data-t="Networks, production and sound|Reti, produzione e suono">Redes, producción y sonido</h2>
+<div class="tri">
+<div><h3 data-t="Certifications|Certificazioni">Certificaciones</h3><ul><li>Dante Level 1<small data-t="3rd edition, 2026|3ª edizione, 2026">3.ª edición, 2026</small></li><li>Dalet Flex<small data-t="Advanced user and workflows, 2024|Utente avanzato e flussi di lavoro, 2024">Usuario avanzado y flujos de trabajo, 2024</small></li><li>AWS Certified Solutions Architect<small>Associate, 2024</small></li><li>Open Telekom Cloud Architect<small>2025</small></li><li>Microsoft Azure Data Fundamentals<small>DP-900, 2021</small></li><li>HashiCorp Terraform Associate<small>2022</small></li><li>Microsoft Azure Administrator<small>AZ-104, 2022</small></li><li>Fortinet NSE 1<small>2023</small></li><li>AWS Educate, Introduction to Generative AI<small>2025</small></li></ul><a class="btn" style="margin-top:22px" href="https://www.credly.com/users/morenovf" target="_blank" rel="noopener" data-t="See badges on Credly|Vedi i badge su Credly">Ver insignias en Credly</a></div>
+<div><h3 data-t="Education|Studi">Estudios</h3><ul><li data-t="Higher Diploma in Sound for Audiovisual Productions and Live Events|Diploma superiore in suono per audiovisivi e spettacoli">Grado superior en sonido para audiovisuales y espectáculos<small data-t="In progress|In corso">En curso</small></li><li data-t="Higher Diploma in Computer Network Systems Management|Diploma superiore in amministrazione di sistemi informatici in rete">Grado superior en administración de sistemas informáticos en red<small>IES Clara del Rey, 2019-2021</small></li><li data-t="Higher Diploma in Audiovisual and Live Event Production|Diploma superiore in produzione di audiovisivi e spettacoli">Grado superior en producción de audiovisuales y espectáculos<small>CIFP José Luis Garci, 2017-2019</small></li><li data-t="Object-oriented programming with Python|Programmazione orientata agli oggetti con Python">Programación orientada a objetos con Python<small>Sinensia, 2026</small></li><li data-t="LPIC-1 training, Linux Professional Institute|Formazione LPIC-1, Linux Professional Institute">Formación LPIC-1, Linux Professional Institute<small>PUE, 2024</small></li></ul></div>
+<div><h3 data-t="Languages|Lingue">Idiomas</h3><ul><li data-t="Spanish|Spagnolo">Español<small data-t="Native or bilingual|Madrelingua o bilingue">Nativo o bilingüe</small></li><li data-t="Italian|Italiano">Italiano<small data-t="Full professional|Professionale completo">Profesional completo</small></li><li data-t="English|Inglese">Inglés<small data-t="Professional working, B2 (360ºLPT)|Professionale, B2 (360ºLPT)">Profesional, B2 (360ºLPT)</small></li><li data-t="German|Tedesco">Alemán<small data-t="Elementary|Elementare">Elemental</small></li></ul></div>
+</div>
+</section>
+<style>
+.posts{margin-top:44px;border-bottom:1px solid var(--line)}.posts li{border-top:1px solid var(--line)}
+.posts a{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 28px;padding:26px 0;color:inherit;text-decoration:none}
+.posts small{color:var(--soft);font-size:16px;padding-top:6px;grid-row:span 2}.posts b{font-weight:400;font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.015em}.posts span{color:var(--soft)}.posts a:hover b{text-decoration:underline;text-underline-offset:.15em}
+#blog .btn{margin-top:28px}@media(max-width:720px){.posts a{grid-template-columns:minmax(0,1fr)}.posts small{grid-row:auto;padding:0}}
+</style>
+<section id="blog" data-n="Blog|Blog|Blog">
+<h2 class="split" data-t="Blog|Blog">Blog</h2>
+<ul class="posts"><!--B--><li><a href="/blog/ise-2027/" data-h="/blog/ise-2027/"><small data-t="December 24, 2026|24 dicembre 2026">24 de diciembre de 2026</small><b data-t="ISE 2027: where AV and IT meet|ISE 2027: dove audiovisivo e informatica si incontrano">ISE 2027: donde el audiovisual y la informática se encuentran</b><span data-t="What the big professional AV show is, why it matters and what to look at if you work in sound, events or systems.|Che cos&#x27;è la grande fiera dell&#x27;audiovisivo professionale, perché conta e cosa guardare se lavori con suono, eventi o sistemi.">Qué es la gran feria del audiovisual profesional, por qué importa y qué mirar si trabajas en sonido, eventos o sistemas.</span></a></li><!--/B--></ul>
+<a class="btn" href="/blog/" data-h="/blog/" data-t="All posts|Tutti gli articoli">Todas las entradas</a>
+</section>
+<style>
+.ref{margin-top:44px;border-bottom:1px solid var(--line)}.ref li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 372px;align-items:center;gap:8px 28px;border-top:1px solid var(--line);padding:22px 0}
+.ref b{font-weight:300;font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.03em}.ref span{color:var(--soft)}.ref div{display:flex;flex-wrap:wrap;gap:8px}
+.ref a{display:grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#0d0d15b3;font-size:16px;text-decoration:none}.ref a:hover{border-color:var(--c)}.ref li:nth-child(1){--c:var(--sky)}.ref li:nth-child(2){--c:var(--coral)}.ref li:nth-child(3){--c:var(--pink)}.ref b{color:var(--c)}
+@media(max-width:860px){.ref li{grid-template-columns:minmax(0,1fr)}.ref div{margin-top:6px}}
+</style>
+<section id="referentes" data-n="Referentes|People|Persone">
+<h2 class="split" data-t="People worth following|Persone da seguire">Gente a la que seguir</h2>
+<p class="soft" style="margin-top:14px" data-t="Projects and channels I recommend for learning.|Progetti e canali che consiglio per imparare.">Proyectos y canales que recomiendo para aprender.</p>
+<ul class="ref">
+<li><b>midudev</b><span data-t="Programming and web development.|Programmazione e sviluppo web.">Programación y desarrollo web.</span><div><a href="https://midu.dev" target="_blank" rel="noopener">midu.dev</a><a href="https://www.youtube.com/@midudev" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/midudev/" target="_blank" rel="noopener">LinkedIn</a></div></li>
+<li><b>MoureDev</b><span data-t="Brais Moure. Programming and AI from scratch.|Brais Moure. Programmazione e IA da zero.">Brais Moure. Programación e IA desde cero.</span><div><a href="https://mouredev.pro" target="_blank" rel="noopener">mouredev.pro</a><a href="https://www.youtube.com/@mouredev" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/braismoure/" target="_blank" rel="noopener">LinkedIn</a></div></li>
+<li><b>s4vitar</b><span data-t="Cybersecurity and ethical hacking.|Cybersicurezza e hacking etico.">Ciberseguridad y hacking ético.</span><div><a href="https://www.youtube.com/@s4vitar" target="_blank" rel="noopener">YouTube</a></div></li>
+</ul>
+</section>
+<style>
+#contacto{padding-top:0;padding-bottom:88px}
+#bars{display:flex;align-items:flex-start;gap:3px;height:clamp(110px,17vw,210px);max-width:none;margin:0 calc(-1*max(5vw,18px)) 64px}
+#bars i{flex:1;border-radius:2px;height:var(--h);transform-origin:top;transition:transform .35s}#bars i:hover{transform:scaleY(1.35)}
+.mail{display:block;font-weight:200;font-size:clamp(22px,4.8vw,54px);letter-spacing:-.025em;margin-top:30px;text-decoration-thickness:1px;text-underline-offset:.18em;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;padding:24px 84px 24px max(5vw,18px);border-top:1px solid #1b1b27;color:var(--soft);font-size:15px}
+footer a{display:inline-block;padding:4px 0}
+#up{position:fixed;right:max(2vw,12px);bottom:18px;z-index:8;width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:#0d0d15f2;text-decoration:none;font-size:20px;opacity:0;visibility:hidden;transition:opacity .2s}
+#up.on{opacity:1;visibility:visible}#up i{position:absolute;left:10px;right:10px;bottom:7px;height:2px;border-radius:2px;background:linear-gradient(var(--coral),var(--coral)) 0/var(--p,0%) 100% no-repeat #2b2b3a}
+#ok{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<section class="mid" id="contacto" data-n="Contacto|Contact|Contatti">
+<div id="bars" aria-hidden="true"></div>
+<h2 class="split" data-t="Do you have an event or a team in mind?|Hai in mente un evento o una squadra?">¿Tienes un evento o un equipo en mente?</h2>
+<style>
+#form{display:grid;gap:18px;max-width:560px;margin:36px auto 0;text-align:left}#form[hidden]{display:none}
+#form label{display:block;font-size:16px;color:var(--soft)}#form input,#form textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1px solid #6d6a80;border-radius:10px;background:var(--up);color:var(--ink);font:inherit;font-size:17px}
+#form textarea{min-height:140px;resize:vertical}#form :user-invalid{border-color:var(--coral)}#form .hp{position:absolute;left:-9999px}#form button{justify-self:center}#form button:disabled{opacity:.6}#sent{min-height:1.5em;text-align:center;margin:0}
+</style>
+<form id="form" hidden><label data-t="Your name|Il tuo nome">Tu nombre<input name="name" autocomplete="name" maxlength="100" required></label><label data-t="Your email, so I can reply|La tua email, per risponderti">Tu correo, para responderte<input type="email" name="email" autocomplete="email" maxlength="200" required></label><label data-t="Message|Messaggio">Mensaje<textarea name="message" maxlength="4000" required></textarea></label><input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn on" id="send" data-t="Send message|Invia messaggio">Enviar mensaje</button><p id="sent" role="status"></p></form>
+<a class="mail" id="li" href="https://www.linkedin.com/in/morenovf" target="_blank" rel="noopener">linkedin.com/in/morenovf</a>
+<div class="acts"><a class="btn" href="https://github.com/Morenovf" target="_blank" rel="noopener">GitHub</a></div>
+</section>
+</main>
+<footer><span>© 2026 Morenovf</span><span><span data-t="Version|Versione">Versión</span> <!--V-->1<!--/V--><span id="hist" hidden> · <a id="vers" href="/versiones/" data-t="Previous versions|Versioni precedenti">Versiones anteriores</a></span></span></footer>
+<a id="up" href="#inicio" aria-label="Volver arriba">↑<i></i></a>
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stops=[[255,138,102],[236,127,192],[178,160,240],[124,200,238],[240,220,192]];
+const col=t=>{const x=Math.min(.9999,Math.max(0,t))*4,i=x|0,f=x-i;return`rgb(${stops[i].map((v,k)=>Math.round(v+(stops[i+1][k]-v)*f))})`};
+const fit=(c,w,h)=>{const d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return g};
+const C={coral:'#ff8a66',pink:'#ec7fc0',lila:'#b2a0f0',sky:'#7cc8ee',cream:'#f0dcc0'};
+
+// ---------- Contenido de las tarjetas: [es,en,it] ----------
+const jobs=['Trabajo','Job','Lavoro'],tool=['Tecnología','Technology','Tecnologia'],cert=['Certificación','Certification','Certificazione'];
+const items=[
+{r:0,c:C.coral,d:'sat',n:'Serco · ESA',k:['Jun a dic de 2025 · Darmstadt','Jun to Dec 2025 · Darmstadt','Giu - dic 2025 · Darmstadt'],p:['Cloud Operations Engineer en ESOC, el centro de operaciones de la ESA, para las misiones Sentinel Expansion.',"Cloud Operations Engineer at ESOC, ESA's operations centre, for the Sentinel Expansion missions.","Cloud Operations Engineer a ESOC, il centro operativo dell'ESA, per le missioni Sentinel Expansion."],l:[['Despliegue y mantenimiento de infraestructura cloud, con control de rendimiento, disponibilidad y coste','Cloud infrastructure deployment and maintenance, with performance, availability and cost monitoring','Rilascio e manutenzione di infrastruttura cloud, con controllo di prestazioni, disponibilità e costi'],['Automatización de despliegues y operaciones rutinarias','Automation of deployments and routine operations','Automazione di rilasci e operazioni di routine'],['Resolución de cuellos de botella','Troubleshooting of resource bottlenecks','Risoluzione dei colli di bottiglia'],['Control de acceso, identidades, cifrado y documentación','Access control, identity management, encryption and documentation','Controllo degli accessi, identità, cifratura e documentazione']]},
+{r:0,c:C.pink,d:'net',n:'Bornan Sports Technology',k:['Abr de 2023 a jun de 2025 · Rivas-Vaciamadrid','Apr 2023 to Jun 2025 · Rivas-Vaciamadrid','Apr 2023 - giu 2025 · Rivas-Vaciamadrid'],p:['Cloud Computing Associate para el Olympic Council of Asia, Panam Sports, FISU y ODECABE, entre otras organizaciones.','Cloud Computing Associate for the Olympic Council of Asia, Panam Sports, FISU and ODECABE, among others.','Cloud Computing Associate per Olympic Council of Asia, Panam Sports, FISU e ODECABE, tra gli altri.'],l:[['Soporte técnico en eventos, con infraestructura cloud y local','Technical support for events, on cloud and on-premises infrastructure','Supporto tecnico agli eventi, con infrastruttura cloud e locale'],['Redes en varios proveedores de nube pública','Networks across public cloud providers','Reti su diversi provider di cloud pubblico'],['Automatización con Ansible y pipelines de CI/CD','Automation with Ansible and CI/CD pipelines','Automazione con Ansible e pipeline CI/CD'],['Linux, apoyo en ciberseguridad y costes cloud','Linux, cybersecurity support and cloud costs','Linux, supporto alla cybersicurezza e costi cloud']]},
+{r:0,c:C.sky,d:'stack',n:'NTT DATA',k:['Oct de 2021 a nov de 2022 · Madrid','Oct 2021 to Nov 2022 · Madrid','Ott 2021 - nov 2022 · Madrid'],p:['Cloud Computing Junior.','Cloud Computing Junior.','Cloud Computing Junior.'],l:[['Despliegue y mantenimiento de infraestructuras cloud','Deployment and maintenance of cloud infrastructure','Rilascio e manutenzione di infrastrutture cloud'],['Automatización y monitorización','Automation and monitoring','Automazione e monitoraggio'],['Gestión de tickets y control de costes','Ticket management and cost control','Gestione dei ticket e controllo dei costi']]},
+{r:0,c:C.cream,d:'code',n:'everis',k:['Sep de 2020 a oct de 2021 · Madrid','Sep 2020 to Oct 2021 · Madrid','Set 2020 - ott 2021 · Madrid'],p:['Trainee y después Cloud Computing Junior.','Trainee, then Cloud Computing Junior.','Trainee e poi Cloud Computing Junior.'],l:[['Formación en GCP, Azure, AWS y herramientas DevOps, aplicada a herramientas internas','Training in GCP, Azure, AWS and DevOps tools, applied to internal tools','Formazione su GCP, Azure, AWS e strumenti DevOps, applicata a strumenti interni'],['Infraestructura como código con Terraform','Infrastructure as code with Terraform','Infrastruttura come codice con Terraform'],['Automatización en Linux y monitorización','Linux automation and monitoring','Automazione in Linux e monitoraggio']]},
+{r:1,c:C.coral,d:'wave',n:'Dante',k:cert,p:['Dante Level 1, 3.ª edición. Audio en red y Dante Controller.','Dante Level 1, 3rd edition. Audio networking and Dante Controller.','Dante Level 1, 3ª edizione. Audio in rete e Dante Controller.'],l:[]},
+{r:1,c:C.cream,d:'stack',n:'AWS',k:cert,p:['AWS Certified Solutions Architect, Associate. La he usado en Bornan y en NTT DATA. También he trabajado con S3, CDN y WAF, y con Blob Storage en Azure.','AWS Certified Solutions Architect, Associate. Used at Bornan and at NTT DATA. I have also worked with S3, CDN and WAF, and with Blob Storage on Azure.','AWS Certified Solutions Architect, Associate. Usato in Bornan e in NTT DATA. Ho lavorato anche con S3, CDN e WAF, e con Blob Storage su Azure.'],l:[]},
+{r:1,c:C.lila,d:'code',n:'Terraform',k:tool,p:['Infraestructura como código. Con Terraform desplegué infraestructuras cloud en everis.','Infrastructure as code. I deployed cloud infrastructure with Terraform at everis.','Infrastruttura come codice. Con Terraform ho rilasciato infrastrutture cloud in everis.'],l:[]},
+{r:1,c:C.sky,d:'stack',n:'WordPress en AWS',nn:['WordPress en AWS','WordPress on AWS','WordPress su AWS'],u:'https://github.com/Morenovf/aws-wpress-app-tf',k:['Proyecto propio','Personal project','Progetto personale'],p:['Despliegue de WordPress en alta disponibilidad en AWS, hecho con Terraform y un Makefile. El código está en GitHub.','High availability WordPress deployment on AWS, built with Terraform and a Makefile. The code is on GitHub.','WordPress in alta disponibilità su AWS, realizzato con Terraform e un Makefile. Il codice è su GitHub.'],l:[['Módulos de red, balanceador, contenedores en ECS, base de datos RDS y archivos en EFS','Modules for networking, load balancer, ECS containers, RDS database and EFS files','Moduli per rete, bilanciatore, container su ECS, database RDS e file su EFS']]},
+{r:1,c:C.pink,d:'net',n:'Ansible',k:tool,p:['Configuración y despliegues automatizados con playbooks en Bornan. En everis me formé también en AWX.','Configuration and deployments automated with playbooks at Bornan. At everis I also trained in AWX.','Configurazione e rilasci automatizzati con playbook in Bornan. In everis mi sono formato anche su AWX.'],l:[]},
+{r:1,c:C.sky,d:'sat',n:'Open Telekom Cloud',k:cert,p:['Open Telekom Cloud Architect. La nube con la que trabajé en Serco.','Open Telekom Cloud Architect. The cloud I worked with at Serco.','Open Telekom Cloud Architect. Il cloud con cui ho lavorato in Serco.'],l:[]},
+{r:1,c:C.cream,d:'code',n:'Linux',k:tool,p:['Administración diaria y scripts en Bornan, automatización en everis y formación LPIC-1 en 2024.','Day-to-day administration and scripts at Bornan, automation at everis and LPIC-1 training in 2024.','Amministrazione quotidiana e script in Bornan, automazione in everis e formazione LPIC-1 nel 2024.'],l:[]},
+{r:1,c:C.lila,d:'net',n:'Git · CI/CD',k:tool,p:['Soporte y ejecución de pipelines de CI/CD en Bornan. GitLab en Serco.','Support and execution of CI/CD pipelines at Bornan. GitLab at Serco.','Supporto ed esecuzione di pipeline CI/CD in Bornan. GitLab in Serco.'],l:[]},
+{r:1,c:C.sky,d:'wave',n:'Monitorización',nn:['Monitorización','Monitoring','Monitoraggio'],k:tool,p:['Saber que algo falla antes de que lo note nadie.','Knowing something is failing before anyone notices.','Sapere che qualcosa non va prima che se ne accorga qualcuno.'],l:[['Azure Monitor, Grafana y Prometheus','Azure Monitor, Grafana and Prometheus','Azure Monitor, Grafana e Prometheus'],['Avisos e incidencias con Opsgenie y ServiceNow','Alerts and incidents with Opsgenie and ServiceNow','Avvisi e incidenti con Opsgenie e ServiceNow']]},
+{r:1,c:C.pink,d:'stack',n:'Sistemas',nn:['Sistemas','Systems','Sistemi'],k:tool,p:['Es a lo que más me he dedicado: que los servicios funcionen, sean seguros y estén al día.','What I have done most: keeping services running, secure and up to date.','Quello che ho fatto di più: servizi funzionanti, sicuri e aggiornati.'],l:[['Identidades y accesos (IAM) y certificados HTTPS','Identity and access (IAM) and HTTPS certificates','Identità e accessi (IAM) e certificati HTTPS'],['Servidores web Apache','Apache web servers','Server web Apache'],['Bases de datos SQL y NoSQL','SQL and NoSQL databases','Database SQL e NoSQL']]},
+{r:1,c:C.lila,d:'net',n:'IA aplicada',nn:['IA aplicada','Applied AI','IA applicata'],k:['Adaptación','Adaptability','Adattabilità'],p:['Cuando aparece una herramienta nueva, la aprendo y la pongo a trabajar en un proyecto real. Con la IA pongo la idea, el criterio y la revisión, y convierto en días lo que antes llevaba semanas.','When a new tool appears, I learn it and put it to work on a real project. With AI I bring the idea, the judgement and the review, and turn weeks of work into days.','Quando arriva uno strumento nuovo, lo imparo e lo metto al lavoro su un progetto reale. Con l’IA metto l’idea, il criterio e la revisione, e trasformo settimane di lavoro in giorni.'],l:[['Esta web: concepto y dirección propios, código desarrollado con Claude','This website: my own concept and direction, code developed with Claude','Questo sito: idea e direzione mie, codice sviluppato con Claude'],['AWS Educate, Introduction to Generative AI, 2025','AWS Educate, Introduction to Generative AI, 2025','AWS Educate, Introduction to Generative AI, 2025']],u:'https://www.credly.com/users/morenovf'},
+{r:1,c:C.coral,d:'wave',n:'Sonido',nn:['Sonido','Sound','Suono'],k:['Especialización','Specialisation','Specializzazione'],p:['Sonido para directo y audiovisual, con audio en red. Sobre una base de producción de audiovisuales y espectáculos.','Sound for live events and audiovisual work, with networked audio. Built on a background in audiovisual and live event production.','Suono per eventi dal vivo e audiovisivi, con audio in rete. Su una base di produzione di audiovisivi e spettacoli.'],l:[]}];
+const name=o=>o.nn?o.nn[L]:o.n;
+
+// ---------- Dibujos animados ----------
+const R=i=>{const x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x)};
+const art={
+wave(g,w,h,t,c){const n=Math.max(18,w/9|0);g.fillStyle=c;for(let i=0;i<n;i++){const v=(.12+.88*Math.abs(Math.sin(i*.4+t*1.4)*Math.cos(i*.13-t*.6)))*h*.62;g.fillRect((i+.25)*w/n,(h-v)/2,w/n*.5,v)}},
+net(g,w,h,t,c){const p=[[.14,.5],[.42,.22],[.42,.78],[.7,.5],[.9,.22],[.9,.78]],e=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5]],s=Math.min(w,h);g.lineWidth=Math.max(1,s*.008);g.strokeStyle='#45455c';for(const[a,b]of e){g.beginPath();g.moveTo(p[a][0]*w,p[a][1]*h);g.lineTo(p[b][0]*w,p[b][1]*h);g.stroke()}g.fillStyle='#f4f1f7';e.forEach(([a,b],i)=>{const f=(t*.45+i*.29)%1;g.beginPath();g.arc((p[a][0]+(p[b][0]-p[a][0])*f)*w,(p[a][1]+(p[b][1]-p[a][1])*f)*h,s*.018+1,0,7);g.fill()});g.fillStyle=c;for(const q of p){g.beginPath();g.arc(q[0]*w,q[1]*h,s*.055,0,7);g.fill()}},
+stack(g,w,h,t,c){const n=4,bh=h*.15;for(let i=0;i<n;i++){const y=h*.14+i*h*.19;g.fillStyle='#1d1d2a';g.fillRect(w*.16,y,w*.68,bh);g.fillStyle=c;g.fillRect(w*.16,y,w*.68*(.35+.3*Math.sin(t*.8+i*1.7)+.2*R(i)),bh);g.fillStyle=Math.sin(t*3+i*2)>0?'#f4f1f7':'#45455c';g.beginPath();g.arc(w*.79,y+bh/2,bh*.16+.6,0,7);g.fill()}},
+code(g,w,h,t,c){const n=7,k=(t*3)%(n+4);for(let i=0;i<n&&i<k;i++){const ind=[0,1,1,2,2,1,0][i],y=h*.14+i*h*.108,len=(.25+.4*R(i+3))*Math.min(1,k-i);g.fillStyle=i%3?'#4b4b64':c;g.fillRect(w*(.12+ind*.07),y,w*len*.5,h*.042);g.fillStyle='#8d89a6';if(k-i>1)g.fillRect(w*(.12+ind*.07+len*.5+.03),y,w*.2*R(i+9),h*.042)}},
+sat(g,w,h,t,c){const x=w/2,y=h/2,r=h*.2,a=t*.7;g.strokeStyle='#45455c';g.lineWidth=1;g.beginPath();g.ellipse(x,y,h*.62,h*.24,-.35,0,7);g.stroke();const u=Math.cos(a)*h*.62,v=Math.sin(a)*h*.24,sx=x+u*Math.cos(-.35)-v*Math.sin(-.35),sy=y+u*Math.sin(-.35)+v*Math.cos(-.35),sat=()=>{g.fillStyle='#f4f1f7';const s=h*.03+1;g.fillRect(sx-s/2,sy-s/2,s,s);g.fillRect(sx-s*2.1,sy-s*.3,s*1.3,s*.6);g.fillRect(sx+s*.8,sy-s*.3,s*1.3,s*.6)};if(Math.sin(a)<0)sat();g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.save();g.clip();g.fillStyle='#07070c66';g.beginPath();g.arc(x+r*.5,y+r*.3,r,0,7);g.fill();g.restore();if(Math.sin(a)>=0)sat()}};
+const paint=(cv,o,t)=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv._w!==w||cv._h!==h){cv._g=fit(cv,w,h);cv._w=w;cv._h=h}cv._g.clearRect(0,0,w,h);art[o.d](cv._g,w,h,t,o.c)};
+
+// ---------- Tarjetas y órbita ----------
+$('cards').innerHTML=items.map((o,i)=>`<li><button class="card" data-i="${i}" style="--c:${o.c}"><canvas aria-hidden="true"></canvas><span></span></button></li>`).join('');
+const lis=[...$('cards').children],cvs=lis.map(l=>l.querySelector('canvas'));
+let spin=0,hold=false;
+const hub=i=>{const h=$('hub');hold=i>=0;if(i<0){h.classList.remove('on');return}const o=items[i];h.innerHTML='<span></span><b></b><p class="soft" style="font-size:16px;line-height:1.4"></p>';h.children[0].textContent=o.k[L];h.children[0].style.color=o.c;h.children[1].textContent=name(o);h.children[2].textContent=o.p[L];h.classList.add('on')};
+lis.forEach((l,i)=>{l.onpointerenter=()=>hub(i);l.onpointerleave=()=>hub(-1);l.firstChild.onfocus=()=>hub(i);l.firstChild.onblur=()=>hub(-1);l.firstChild.onclick=()=>open(i)});
+const pts=Array.from({length:900},(_,i)=>{const y=1-2*(i+.5)/900,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+let gg=null,gw=0,gh=0;
+const orbit=(t,dt)=>{const w=$('globe').clientWidth,h=$('globe').clientHeight;if(w!==gw||h!==gh){gg=fit($('globe'),w,h);gw=w;gh=h}
+const wide=innerWidth>=1100,cx=w/2,cy=h/2,rad=[[w*.22,h*.29],[w*.437,h*.46]];if(!hold&&!still)spin+=dt*.035;gg.clearRect(0,0,w,h);
+if(wide){gg.fillStyle='#4a4a62';for(const[a,b]of rad)for(let i=0;i<150;i++){const q=i/150*Math.PI*2;gg.fillRect(cx+Math.cos(q)*a,cy+Math.sin(q)*b,1.6,1.6)}
+const cnt=[0,1].map(r=>items.filter(o=>o.r===r).length),ix=[0,0];items.forEach((o,i)=>{const q=(ix[o.r]++)/cnt[o.r]*Math.PI*2+(o.r?-spin+.39:spin+.78)-Math.PI/2,e=lis[i];e.style.transform=`translate(${cx+Math.cos(q)*rad[o.r][0]-74}px,${cy+Math.sin(q)*rad[o.r][1]-60}px)`})}
+const r=wide?Math.min(w*.115,150):118,ca=Math.cos(t*.25),sa=Math.sin(t*.25);gg.globalAlpha=hold?.12:1;
+for(const[x,y,z]of pts){const X=x*ca+z*sa,Z=z*ca-x*sa,k=(Z+1)/2;gg.fillStyle=col(1-(y+1)/2);const s=.6+k*1.9;if(!hold)gg.globalAlpha=.12+k*.88;gg.fillRect(cx+X*r,cy+y*r,s,s)}gg.globalAlpha=1};
+
+// ---------- Ventana ----------
+let cur=0;const dlg=$('dlg');
+const show=()=>{const o=items[cur];dlg.style.setProperty('--c',o.c);$('dk').textContent=o.k[L];$('dh').textContent=name(o);$('dp').textContent=o.p[L];$('du').replaceChildren(...o.l.map(x=>{const e=document.createElement('li');e.textContent=x[L];return e}));if(o.u){$('dl').href=o.u;$('dl').textContent=(o.u.includes('credly')?['Ver en Credly','See on Credly','Vedi su Credly']:['Ver en GitHub','View on GitHub','Vedi su GitHub'])[L]}else $('dl').removeAttribute('href');$('dnum').textContent=`${cur+1} / ${items.length}`;if(still)paint($('dc'),o,2.2)};
+const open=i=>{cur=i;if(!dlg.open)dlg.showModal();show()},step=d=>{cur=(cur+d+items.length)%items.length;show()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('shut').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+
+// ---------- Sesión multipista ----------
+const M=14;
+// nombre, puesto, compás de entrada, compás de salida, ficha, fechas
+const tracks=[['everis',['Trainee · Junior'],0,2,3,'09/2020 – 10/2021'],['NTT DATA',['Junior'],2,4,2,'10/2021 – 11/2022'],['Bornan',['Associate'],4,8,1,'04/2023 – 06/2025'],['Serco · ESA',['Engineer'],8,10,0,'06/2025 – 12/2025'],['Audio · Live',['Sonido para eventos','Sound for events','Suono per eventi'],10,14,items.length-1,'','#b2a0f0']];
+const wav=(n,s)=>{let r='';for(let i=0;i<n;i++){const h=12+34*Math.abs(Math.sin(i*.31+s)*Math.cos(i*.083+s*2))+14*Math.abs(Math.sin(i*1.7+s));r+=`<rect x="${i*4+1}" y="${50-h/1.35}" width="2" height="${h*1.48}"/>`}return`<svg viewBox="0 0 ${n*4} 100" preserveAspectRatio="none" fill="#07070c" fill-opacity=".62" aria-hidden="true">${r}</svg>`};
+$('daw').innerHTML=tracks.map((t,k)=>`<div class="tr" style="--c:${t[6]||items[t[4]].c}"><b>${t[0]}<small class="job"></small><small>${t[5]}</small></b><div class="lane">${tracks.map(o=>o[2]?`<i style="left:${o[2]/M*100}%"></i>`:'').join('')}<button class="clip" aria-label="${t[0]}" data-i="${t[4]}" style="left:${t[2]/M*100}%;width:${(t[3]-t[2])/M*100}%">${wav((t[3]-t[2])*18,k+1)}</button>${t[3]<M?`<div class="tail" aria-hidden="true" style="left:${t[3]/M*100}%">${wav((M-t[3])*18,k+1)}</div>`:''}</div></div>`).join('')+'<div class="over"><div id="head"></div></div>';
+const clips=[...document.querySelectorAll('.clip')];clips.forEach(c=>c.onclick=()=>open(+c.dataset.i));
+// Tema grabado con instrumentos reales (créditos en README). Cada etapa suma una capa.
+const BAR=480/148;let tema=null,t0=0,playing=false;
+const stop=()=>{playing=false;if(tema){tema.pause();tema.currentTime=0}$('head').style.opacity=0;document.querySelectorAll('.clip,.tail').forEach(c=>c.classList.remove('live'));label()};
+const label=()=>{$('play').textContent=(playing?['■ Parar','■ Stop','■ Ferma']:['▶ Reproducir','▶ Play','▶ Riproduci'])[L];document.querySelectorAll('.job').forEach((e,i)=>e.textContent=tracks[i][1][L]||tracks[i][1][0])};
+$('play').onclick=()=>{if(playing)return stop();callar();playing=true;t0=1e15;label();if(!tema){tema=new Audio('/surf.mp3');tema.onended=stop;tema.volume=.75}tema.play().catch(stop)};
+let golpe=0;const head=now=>{if(!playing||!tema||tema.paused)return;const real=now-tema.currentTime*1000;if(Math.abs(real-t0)>45)t0=real;const m=Math.max(0,(now-t0)/1000/BAR),q=m*8|0;if(q!==golpe){golpe=q;for(let i=tracks.filter(t=>m>=t[2]).length;i--;)window.fondo?.(4)}const h=$('head');h.style.opacity=m>M?0:1;h.style.left=Math.max(0,Math.min(100,m/M*100))+'%';$('daw').style.setProperty('--b',still?0:Math.max(0,1-(m*8%1)*1.8).toFixed(2));document.querySelectorAll('.daw .tr').forEach((e,i)=>{const[c,l]=e.lastChild.children.length?[e.querySelector('.clip'),e.querySelector('.tail')]:[];c.classList.toggle('live',m>=tracks[i][2]&&m<tracks[i][3]);l?.classList.toggle('live',m>=tracks[i][3])})};
+
+// ---------- Espectro ----------
+const rc=$('rc');let S=0,rg=null,born=0;
+const build=()=>{S=rc.clientWidth;rg=fit(rc,S,S)};
+// Tema de F4brik! en SoundCloud. No se carga nada de SoundCloud hasta que alguien interactúa con la página.
+const PISTAS=[['Robotic','robotic-fabrik',951927508],['Raw projects','raw-demo-proyects',396091170]];let cual=0;const pistaURL=()=>'https%3A//api.soundcloud.com/tracks/'+PISTAS[cual][2];
+let suena=false,nivel=0,sc=null,onda=null,pos=0,posT=0,dura=1,fase=0;
+const boton=()=>{$('son').setAttribute('aria-pressed',suena);$('sico').setAttribute('d',suena?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2.5v11l9-5.5z');const n=PISTAS[cual][0];$('son').setAttribute('aria-label',(suena?['Pausar ','Pause ','Pausa ']:['Escuchar ','Play ','Ascolta '])[L]+n);$('ant').setAttribute('aria-label',['Tema anterior','Previous track','Brano precedente'][L]);$('sig').setAttribute('aria-label',['Tema siguiente','Next track','Brano successivo'][L]);$('tira').style.transform=`translateX(${-104*cual}px)`;$('sclink').href='https://soundcloud.com/fabrik-tm/'+PISTAS[cual][1]};
+const guarda=v=>{try{localStorage.setItem('fm-son',v)}catch{}};
+const callar=()=>{sc?.pause();sc&&(sc.quiere=false)};
+const sonar=()=>{if(sc){sc.quiere=true;sc.play();return}
+sc={quiere:true,play(){},pause(){}};const f=document.createElement('iframe');f.allow='autoplay';f.title='SoundCloud';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:0;bottom:0;width:300px;height:120px;opacity:0;pointer-events:none;z-index:-2';f.src='https://w.soundcloud.com/player/?url='+pistaURL()+'&auto_play=true&visual=false&show_artwork=false';document.body.append(f);
+const e=document.createElement('script');e.src='https://w.soundcloud.com/player/api.js';e.onload=()=>{const w=SC.Widget(f),E=SC.Widget.Events;sc.play=()=>w.play();sc.pause=()=>w.pause();
+const datos=()=>{onda=null;pos=0;posT=performance.now();w.setVolume(55);w.getDuration(d=>dura=d||1);w.getCurrentSound(o=>{const u=o?.waveform_url?.replace(/\.png.*$/,'.json');u&&fetch(u).then(r=>r.json()).then(j=>{const mx=Math.max(...j.samples)||1;onda=j.samples.map(x=>x/mx)}).catch(()=>{})});sc.quiere?w.play():w.pause()};let lista=false;w.bind(E.READY,()=>{if(!lista){lista=true;datos()}});sc.carga=()=>w.load(decodeURIComponent(pistaURL()),{auto_play:true,visual:false,show_artwork:false,callback:datos});if(sc.pend)sc.carga();
+w.bind(E.PLAY,()=>{if(!sc.quiere)return w.pause();suena=true;boton()});w.bind(E.PAUSE,()=>{suena=false;boton()});w.bind(E.FINISH,()=>{suena=false;if(cual<PISTAS.length-1)cambia(1);else{sc.quiere=false;boton()}});
+w.bind(E.PLAY_PROGRESS,p=>{pos=p.currentPosition;posT=performance.now()})};document.head.append(e)};
+const cambia=d=>{if(playing)stop();cual=(cual+d+PISTAS.length)%PISTAS.length;suena=false;boton();guarda(1);if(!sc)return sonar();sc.quiere=true;sc.carga?sc.carga():sc.pend=true};
+$('ant').onclick=()=>cambia(-1);$('sig').onclick=()=>cambia(1);
+// Arrastrar la barrita cambia de tema
+let x0=null,arrastre=false;$('barra').addEventListener('pointerdown',e=>{x0=e.clientX;arrastre=false});addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>6){arrastre=true;$('tira').style.transition='none';$('tira').style.transform=`translateX(${Math.max(-104*(PISTAS.length-1)-14,Math.min(14,-104*cual+d))}px)`}});
+const suelta=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;$('tira').style.transition='';const k=d<-28?1:d>28?-1:0;if(e.type==='pointerup'&&k&&PISTAS[cual+k])cambia(k);else boton()};addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
+$('barra').addEventListener('click',e=>{if(arrastre){arrastre=false;e.stopPropagation();e.preventDefault()}},true);
+$('son').onclick=()=>{if(suena||sc?.quiere){callar();guarda(0)}else{if(playing)stop();sonar();guarda(1)}};
+// Los navegadores no dejan sonar nada hasta el primer clic: ahí arranca, salvo que la persona lo haya parado antes
+let calla=false;try{calla=localStorage.getItem('fm-son')==='0'}catch{}
+const primer=e=>{if(sc||playing||e.target.closest('.tema,#play'))return removeEventListener('click',primer);if(!e.target.closest('form,a[target],a[href="#trayectoria"]')){removeEventListener('click',primer);sonar()}};if(!calla)addEventListener('click',primer);
+const energia=dt=>{let o=0;if(suena){const p=pos+performance.now()-posT;if(onda){const x=Math.min(onda.length-2,p/dura*onda.length),k=x|0;o=onda[k]+(onda[k+1]-onda[k])*(x-k);o=o*o}else o=.45+.35*Math.sin(p/234)}const antes=nivel;nivel+=(o-nivel)*Math.min(1,dt*(o>nivel?22:7));if(nivel>.6&&antes<=.6)window.fondo?.(5)};
+const ring=(t,now)=>{rg.clearRect(0,0,S,S);const N=140,c=S/2,r=S*.345,mxr=S*.15;rg.lineCap='round';rg.lineWidth=Math.max(1.5,S*.006);const grow=still?1:Math.min(1,(now-born)/1400);
+for(let i=0;i<N;i++){const u=i/N,m=1-Math.abs(u*2-1),a=u*Math.PI*2+Math.PI/2;const v=(suena?.3+.7*nivel:.85)*(.08+.92*Math.pow(Math.abs(Math.sin(m*9+t*.7)*.55+Math.sin(m*23-t*1.1)*.3+Math.sin(m*47+t*1.9)*.15),1.15))*grow,x=Math.cos(a),y=Math.sin(a);rg.strokeStyle=col(m);rg.beginPath();rg.moveTo(c+x*r,c+y*r);rg.lineTo(c+x*(r+mxr*v),c+y*(r+mxr*v));rg.stroke()}};
+
+// ---------- Idiomas ----------
+let L=0;
+const texts=[...document.querySelectorAll('[data-t]')].map(e=>{const n=[...e.childNodes].find(c=>c.nodeType===3&&c.data.trim());return{e,n,v:[n.data,...e.dataset.t.split('|')]}});
+const secs=[...document.querySelectorAll('main section')];let at=0;
+const split=e=>{const s=e.dataset.full||(e.dataset.full=e.textContent),h1=e.tagName==='H1';let i=0;e.replaceChildren(...s.split(' ').flatMap((w,k)=>{const o=document.createElement('span');o.style.whiteSpace='nowrap';o.style.display='inline-block';o.append(...(h1?[...w]:[w]).map(x=>{const a=document.createElement('span'),b=document.createElement('span');a.className='w';b.textContent=x;b.style.setProperty('--i',i++);a.append(b);return a}));return k?[' ',o]:[o]}))};
+const where=()=>{$('where').textContent=secs[at].dataset.n.split('|')[L]};
+const setLang=l=>{L=l;root.lang=['es','en','it'][l];for(const o of texts){if(o.e.classList.contains('split')){o.e.dataset.full=o.v[l];split(o.e)}else o.n.data=o.v[l]}for(let i=0;i<3;i++)$('l'+i).setAttribute('aria-pressed',i===l);lis.forEach((e,i)=>{e.querySelector('span').textContent=name(items[i])});$('prev').setAttribute('aria-label',['Anterior','Previous','Precedente'][l]);$('next').setAttribute('aria-label',['Siguiente','Next','Successivo'][l]);$('shut').setAttribute('aria-label',['Cerrar','Close','Chiudi'][l]);$('vers').href=['','/en','/it'][l]+'/versiones/';document.querySelectorAll('[data-h]').forEach(a=>a.href=['','/en','/it'][l]+a.dataset.h);where();label();boton();if(dlg.open)show()};
+for(let i=0;i<3;i++)$('l'+i).onclick=()=>{setLang(i);try{localStorage.setItem('fm-l',i)}catch{}};
+split(document.querySelector('h1'));
+// Español por defecto; /en/ y /it/ abren en su idioma. Solo cambia si la persona lo eligió antes.
+let sv=null;try{sv=localStorage.getItem('fm-l')}catch{}
+const own={en:1,it:2}[root.lang];setLang(own||(sv!==null&&+sv<3?+sv:0));
+
+// ---------- Contacto, menú y desplazamiento ----------
+$('bars').innerHTML=Array.from({length:84},(_,i)=>`<i style="--h:${16+60*Math.abs(Math.sin(i*.37)*Math.cos(i*.11))+24*Math.abs(Math.sin(i*1.9))}%;background:${col(i/83)}"></i>`).join('');
+const menu=v=>{document.body.classList.toggle('menu',v);$('burger').setAttribute('aria-expanded',v)};
+$('burger').onclick=()=>menu(!document.body.classList.contains('menu'));$('menu').onclick=e=>{if(e.target.closest('a'))menu(false)};addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const scroll=()=>{const y=scrollY,h=root.scrollHeight-innerHeight;$('up').classList.toggle('on',y>500);$('up').style.setProperty('--p',h>0?y/h*100+'%':'0%');let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});if(k!==at){at=k;where();document.querySelectorAll('.links a').forEach(a=>a.getAttribute('href')==='#'+secs[k].id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}};
+addEventListener('scroll',scroll,{passive:true});scroll();
+
+// ---------- Formulario: la clave de Web3Forms es pública y no revela el correo ----------
+const KEY='2c33701d-a19d-4a13-a93a-9dba59632df6';
+if(KEY){$('form').hidden=false;const a=$('li');a.className='btn';a.textContent='LinkedIn';document.querySelector('#contacto .acts').prepend(a)}
+$('form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('send'),say=v=>$('sent').textContent=v[L];b.disabled=true;say(['Enviando…','Sending…','Invio in corso…']);
+try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Mensaje desde morenovf.github.io',from_name:'morenovf.github.io',...Object.fromEntries(new FormData(f))})});if(!q.ok||!(await q.json()).success)throw 0;f.reset();say(['Mensaje enviado. Te respondo por correo.','Message sent. I will reply by email.','Messaggio inviato. Ti rispondo via email.'])}
+catch{say(['No se ha podido enviar. Inténtalo de nuevo en unos minutos.','It could not be sent. Try again in a few minutes.','Invio non riuscito. Riprova tra qualche minuto.'])}b.disabled=false};
+
+// ---------- Aparición ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);}),{threshold:.3});
+const watch=()=>document.querySelectorAll('.split').forEach(e=>io.observe(e));
+
+// ---------- Bucle: solo dibuja lo que se ve ----------
+const vis={};const vo=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.id]=e.isIntersecting}),{rootMargin:'80px'});['ring','orb'].forEach(i=>vo.observe($(i)));
+let last=0;const frame=now=>{const t=now/1000,dt=Math.min(.05,t-last);last=t;energia(dt);fase+=dt*(suena?1+nivel*2.2:1);if(vis.ring&&born&&rg)ring(fase,now);if(vis.orb){orbit(t,dt);if(!dlg.open)cvs.forEach((c,i)=>paint(c,items[i],t+i))}if(dlg.open)paint($('dc'),items[cur],t);head(now);requestAnimationFrame(frame)};
+const ro=new ResizeObserver(()=>{if(born)build();if(still&&rg){ring(3,0);orbit(2,0);cvs.forEach((c,i)=>paint(c,items[i],2+i))}});ro.observe(rc);ro.observe($('orb'));
+const start=()=>{born=performance.now();build();$('ring').classList.add('ok');watch();if(still){ring(3,0);orbit(2,0);cvs.forEach((c,i)=>paint(c,items[i],2+i));$('play').onclick&&requestAnimationFrame(function f(n){head(n);requestAnimationFrame(f)})}else requestAnimationFrame(frame)};
+const ready=Promise.resolve();
+let seen=still||location.hash.length>1;try{seen=seen||sessionStorage.getItem('fm-in');sessionStorage.setItem('fm-in','1')}catch{}
+if(seen)ready.then(start);else{const b=document.body;b.classList.add('loading');$('load').firstChild.innerHTML=Array.from({length:25},(_,i)=>`<i style="--i:${i};--h:${(.25+.75*Math.sin((i+1)/26*Math.PI)).toFixed(2)};--c:${col(1-i/24)}"></i>`).join('');let done=false;const go=()=>{if(done)return;done=true;$('load').classList.add('out');b.classList.remove('loading');$('load').style.display='grid';setTimeout(()=>$('load').remove(),600);ready.then(start)};setTimeout(go,1500);$('load').onclick=go;addEventListener('keydown',go,{once:true})}
+}
+</script>
+</body>
+</html>

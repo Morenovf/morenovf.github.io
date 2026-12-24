@@ -1,0 +1,18 @@
+[
+  {
+    "n": 1,
+    "fecha": "24/12/2026",
+    "titulo": {
+      "es": "Primera versión",
+      "en": "First version",
+      "it": "Prima versione"
+    },
+    "cambios": [
+      {
+        "es": "Trayectoria que suena, mapa interactivo, blog y fondo de red neuronal.",
+        "en": "A career timeline that plays, an interactive map, a blog and a neural network background.",
+        "it": "Percorso che suona, mappa interattiva, blog e sfondo a rete neurale."
+      }
+    ]
+  }
+]
